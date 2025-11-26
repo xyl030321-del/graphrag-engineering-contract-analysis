@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>合約知識圖譜平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="page-container">
+
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">合約知識圖譜平台</h1>
+            <p class="page-subtitle">
+                上傳工程合約與相關文件，建立知識圖譜，並由 AI 法務助理回答合約問題。
+            </p>
+        </div>
+    </header>
+
+    <div class="page-grid">
+
+        <!-- 左邊：資料管理 -->
+        <section class="card">
+            <h2 class="card-title">資料管理</h2>
+            <p class="card-subtitle">上傳 PDF / TXT 並建立或更新 GraphRAG 知識圖譜。</p>
+
+            <div class="card-section">
+                <h3 class="section-label">上傳文件</h3>
+                <form action="/graphrag/upload" method="post" enctype="multipart/form-data" class="form-vertical">
+                    <input type="file" name="files" multiple class="input-file">
+                    <button type="submit" class="btn-primary">上傳文件</button>
+                </form>
+
+                {% if message %}
+                    <p class="status-text">{{ message }}</p>
+                {% endif %}
+
+                {% if uploaded_files %}
+                    <ul class="file-list">
+                        {% for f in uploaded_files %}
+                            <li>{{ f }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="card-section">
+                <h3 class="section-label">建立 / 更新 知識圖譜</h3>
+                <form action="/graphrag/build" method="post">
+                    <button type="submit" class="btn-secondary">執行建圖（Index）</button>
+                </form>
+                {% if build_message %}
+                    <pre class="status-block">{{ build_message }}</pre>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- 右邊：AI 問答 -->
+        <section class="card">
+            <h2 class="card-title">AI 法務助理問答區</h2>
+            <p class="card-subtitle">
+                請輸入與工程合約相關的問題，系統會根據知識圖譜進行 Local / Global 查詢並回覆。
+            </p>
+
+            <div class="card-section query-layout">
+                <div class="query-input">
+                    <form action="/graphrag/ask" method="post" class="form-vertical">
+                        <label for="question" class="field-label">問題內容</label>
+                        <textarea id="question"
+                                  name="question"
+                                  rows="5"
+                                  class="textarea"
+                                  placeholder="例如：若業主延遲付款，我方可以主張哪些違約責任？"></textarea>
+
+                        <div class="query-mode-row">
+                            <span class="field-label">查詢模式</span>
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="local" checked>
+                                <span>Local（條文細節、精準查詢）</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="global">
+                                <span>Global（整體風險與總結）</span>
+                            </label>
+                        </div>
+
+                        <div class="query-actions">
+                            <button type="submit" class="btn-primary">送出問題</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="query-answer">
+                    <h3 class="section-label">AI 回答</h3>
+
+                    {% if history %}
+                        <div class="chat-history">
+                            {% for item in history %}
+                                <div class="chat-item">
+                                    <div class="chat-meta">
+                                        <span class="chat-mode">
+                                            {{ "Local" if item.mode == "local" else "Global" }}
+                                        </span>
+                                        <span class="chat-time">
+                                            約 {{ "%.2f"|format(item.elapsed) }} 秒
+                                        </span>
+                                    </div>
+                                    <div class="chat-question">
+                                        Q{{ loop.index }}：{{ item.question }}
+                                    </div>
+                                    <pre class="chat-answer">A：{{ item.answer }}</pre>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% elif answer %}
+                        <!-- 如果沒有 history 但有單次 answer（保險用） -->
+                        <div class="answer-box">
+                            <pre class="answer-text">{{ answer }}</pre>
+                        </div>
+                    {% else %}
+                        <p class="answer-placeholder">
+                            送出問題後，AI 回覆會顯示在這裡。<br>
+                            建議先上傳文件並執行「執行建圖（Index）」以取得較完整的答案。
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+</body>
+</html>
