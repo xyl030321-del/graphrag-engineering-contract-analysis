@@ -5,6 +5,84 @@
     <title>合約知識圖譜平台</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
+
+<!-- 處理中進度條 Overlay -->
+<div id="progress-overlay" class="progress-overlay" style="display: none;">
+    <div class="progress-card">
+        <div class="progress-title">系統處理中</div>
+        <div class="progress-desc" id="progress-desc">
+            正在處理您的請求，請稍候…
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 10%;"></div>
+        </div>
+        <div class="progress-percent" id="progress-percent">10%</div>
+        <div class="progress-tip">
+            視文件大小與模型狀況，可能需要數十秒至數分鐘。
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const overlay = document.getElementById("progress-overlay");
+    const fill = document.getElementById("progress-fill");
+    const percentText = document.getElementById("progress-percent");
+    const desc = document.getElementById("progress-desc");
+
+    let currentProgress = 10;
+    let timer = null;
+
+    function startProgress(mode) {
+        // 不同動作顯示不同說明
+        if (mode === "upload") {
+            desc.textContent = "正在上傳文件並更新知識圖譜，請稍候…";
+        } else if (mode === "ask") {
+            desc.textContent = "AI 正在分析您的問題並查詢知識圖譜，請稍候…";
+        } else {
+            desc.textContent = "正在處理您的請求，請稍候…";
+        }
+
+        overlay.style.display = "flex";
+        currentProgress = 10;
+        fill.style.width = currentProgress + "%";
+        percentText.textContent = currentProgress + "%";
+
+        if (timer) {
+            clearInterval(timer);
+        }
+
+        // 模擬進度：慢慢往 90% 推進，直到後端回應（頁面重新載入）
+        timer = setInterval(() => {
+            if (currentProgress < 90) {
+                // 每次增加一點點，越後面越慢
+                const step = Math.max(0.3, (95 - currentProgress) / 30);
+                currentProgress = Math.min(90, currentProgress + step);
+                fill.style.width = currentProgress.toFixed(1) + "%";
+                percentText.textContent = currentProgress.toFixed(0) + "%";
+            }
+        }, 400);
+    }
+
+    // 綁定所有標記了 data-progress="true" 的表單
+    const forms = document.querySelectorAll('form[data-progress="true"]');
+    forms.forEach((form) => {
+        form.addEventListener("submit", function (e) {
+            // 判斷是哪一種 form（上傳 or 問答）
+            let mode = "other";
+            const action = form.getAttribute("action") || "";
+            if (action.includes("/graphrag/upload")) {
+                mode = "upload";
+            } else if (action.includes("/graphrag/ask")) {
+                mode = "ask";
+            }
+            startProgress(mode);
+        });
+    });
+});
+</script>
+
+
 <body>
 <div class="page-container">
 
@@ -22,35 +100,71 @@
         <!-- 左邊：資料管理 -->
         <section class="card">
             <h2 class="card-title">資料管理</h2>
-            <p class="card-subtitle">上傳 PDF / TXT 並建立或更新 GraphRAG 知識圖譜。</p>
+            <p class="card-subtitle">
+                第一次請先上傳主文件建立知識圖譜，之後新增檔案也使用同一按鈕進行更新。
+            </p>
 
+            <!-- 上傳 / 更新 文件，一個表單 -->
             <div class="card-section">
-                <h3 class="section-label">上傳文件</h3>
-                <form action="/graphrag/upload" method="post" enctype="multipart/form-data" class="form-vertical">
-                    <input type="file" name="files" multiple class="input-file">
-                    <button type="submit" class="btn-primary">上傳文件</button>
+                <h3 class="section-label">上傳 / 更新文件</h3>
+                <form action="/graphrag/upload"
+                    method="post"
+                    enctype="multipart/form-data"
+                    class="form-vertical"
+                    data-progress="true">
+
+                    <label class="field-label" for="upload">選擇檔案</label>
+                    <input id="upload"
+                        type="file"
+                        name="upload"
+                        class="input-file"
+                        required>
+
+                    <p class="hint-text">
+                        支援 PDF / TXT 檔案。<br>
+                        {% if has_knowledge %}
+                            目前已建立知識圖譜，上傳新檔案後，系統會重新整理所有文件並更新關聯。
+                        {% else %}
+                            尚未建立知識圖譜，建議先上傳第一份主合約文件。
+                        {% endif %}
+                    </p>
+
+                    <button type="submit" class="btn-primary">
+                        {% if has_knowledge %}
+                            更新文件（上傳並更新知識圖譜）
+                        {% else %}
+                            上傳文件並建立知識圖譜
+                        {% endif %}
+                    </button>
                 </form>
-
-                {% if message %}
-                    <p class="status-text">{{ message }}</p>
-                {% endif %}
-
-                {% if uploaded_files %}
-                    <ul class="file-list">
-                        {% for f in uploaded_files %}
-                            <li>{{ f }}</li>
-                        {% endfor %}
-                    </ul>
-                {% endif %}
             </div>
 
+            <!-- 已納入知識圖譜的文件列表：你之前那一段可以保留 -->
             <div class="card-section">
-                <h3 class="section-label">建立 / 更新 知識圖譜</h3>
-                <form action="/graphrag/build" method="post">
-                    <button type="submit" class="btn-secondary">執行建圖（Index）</button>
-                </form>
-                {% if build_message %}
-                    <pre class="status-block">{{ build_message }}</pre>
+                <h3 class="section-label">已納入知識圖譜的文件</h3>
+                {% if knowledge_files %}
+                    <ul class="knowledge-list">
+                        {% for f in knowledge_files %}
+                            <li class="knowledge-item">
+                                <div class="knowledge-name">
+                                    {{ f.rel_path }}
+                                </div>
+                                <div class="knowledge-meta">
+                                    <span class="knowledge-size">
+                                        {{ "%.1f"|format(f.size_kb) }} KB
+                                    </span>
+                                    <span class="knowledge-time">
+                                        更新：{{ f.mtime.strftime("%Y-%m-%d %H:%M") }}
+                                    </span>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="answer-placeholder">
+                        目前尚未有已處理的知識文件。<br>
+                        請先使用上方按鈕上傳文件建立知識圖譜。
+                    </p>
                 {% endif %}
             </div>
         </section>
@@ -64,7 +178,7 @@
 
             <div class="card-section query-layout">
                 <div class="query-input">
-                    <form action="/graphrag/ask" method="post" class="form-vertical">
+                    <form action="/graphrag/ask" method="post" class="form-vertical" data-progress="true">
                         <label for="question" class="field-label">問題內容</label>
                         <textarea id="question"
                                   name="question"
@@ -105,10 +219,20 @@
                                             約 {{ "%.2f"|format(item.elapsed) }} 秒
                                         </span>
                                     </div>
+
                                     <div class="chat-question">
                                         Q{{ loop.index }}：{{ item.question }}
                                     </div>
+
                                     <pre class="chat-answer">A：{{ item.answer }}</pre>
+
+                                    {# 有技術日誌的話，做成可收合區塊 #}
+                                    {% if item.logs %}
+                                        <details class="chat-logs">
+                                            <summary>顯示技術細節（GraphRAG 日誌）</summary>
+                                            <pre>{{ item.logs }}</pre>
+                                        </details>
+                                    {% endif %}
                                 </div>
                             {% endfor %}
                         </div>
