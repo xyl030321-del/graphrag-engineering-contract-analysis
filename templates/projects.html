@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}工程案一覽｜豐譽聯合工程股份有限公司{% endblock %}
+
+{% block content %}
+
+<div class="page-wrap">
+
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">工程案一覽</h1>
+            <p class="page-subtitle">
+                為不同工程案建立各自獨立的合約知識圖譜、文件庫與問答紀錄。
+            </p>
+        </div>
+        <div class="page-badge">
+            <span class="badge-dot"></span>
+            目前工程案：{{ projects|length }} 件
+        </div>
+    </div>
+
+    <section class="card card-soft">
+        <h2 class="section-title">現有工程案</h2>
+        <p class="section-helper">
+            點選「進入此工程案」可以進入該案的知識圖譜 &amp; QA 介面。
+        </p>
+
+        {% if projects %}
+            <div class="project-grid">
+                {% for project in projects %}
+                    <article class="project-card">
+                        <span class="project-tag">PROJECT {{ project.id }}</span>
+                        <h3 class="project-name">{{ project.name }}</h3>
+                        {% if project.description %}
+                            <p class="project-desc">{{ project.description }}</p>
+                        {% else %}
+                            <p class="project-desc">尚未填寫說明。</p>
+                        {% endif %}
+                        <div class="project-actions">
+                            <a href="/projects/{{ project.id }}/graphrag" class="btn btn-primary">
+                                進入此工程案
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-text">
+                目前尚未建立任何工程案，請先在下方新增。
+            </p>
+        {% endif %}
+    </section>
+
+    <section class="card card-accent">
+        <h2 class="section-title">新增工程案</h2>
+        <p class="section-helper">
+            例如：「臺中市污水下水道系統改善工程第 X 標」、「新建工程 B 案」等。
+        </p>
+
+        <form action="/projects/create" method="post" class="project-form">
+            <div class="form-row">
+                <label class="form-label" for="name">工程案名稱</label>
+                <input id="name" name="name" type="text" class="input" required
+                       placeholder="請輸入工程案名稱">
+            </div>
+            <div class="form-row">
+                <label class="form-label" for="description">描述（可選）</label>
+                <input id="description" name="description" type="text" class="input"
+                       placeholder="例如：109 年度公共工程，第 X 標">
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-soft">建立新工程案</button>
+            </div>
+        </form>
+    </section>
+
+</div>
+{% endblock %}

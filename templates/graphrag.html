@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-    <meta charset="UTF-8">
-    <title>合約知識圖譜平台</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
+{% extends "base.html" %}
 
-<!-- 處理中進度條 Overlay -->
+{% block title %}{{ project_name }}｜合約知識圖譜平台{% endblock %}
+
+{% block content %}
+
+<!-- 進度條 Overlay -->
 <div id="progress-overlay" class="progress-overlay" style="display: none;">
     <div class="progress-card">
         <div class="progress-title">系統處理中</div>
@@ -23,74 +21,15 @@
     </div>
 </div>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const overlay = document.getElementById("progress-overlay");
-    const fill = document.getElementById("progress-fill");
-    const percentText = document.getElementById("progress-percent");
-    const desc = document.getElementById("progress-desc");
-
-    let currentProgress = 10;
-    let timer = null;
-
-    function startProgress(mode) {
-        // 不同動作顯示不同說明
-        if (mode === "upload") {
-            desc.textContent = "正在上傳文件並更新知識圖譜，請稍候…";
-        } else if (mode === "ask") {
-            desc.textContent = "AI 正在分析您的問題並查詢知識圖譜，請稍候…";
-        } else {
-            desc.textContent = "正在處理您的請求，請稍候…";
-        }
-
-        overlay.style.display = "flex";
-        currentProgress = 10;
-        fill.style.width = currentProgress + "%";
-        percentText.textContent = currentProgress + "%";
-
-        if (timer) {
-            clearInterval(timer);
-        }
-
-        // 模擬進度：慢慢往 90% 推進，直到後端回應（頁面重新載入）
-        timer = setInterval(() => {
-            if (currentProgress < 90) {
-                // 每次增加一點點，越後面越慢
-                const step = Math.max(0.3, (95 - currentProgress) / 30);
-                currentProgress = Math.min(90, currentProgress + step);
-                fill.style.width = currentProgress.toFixed(1) + "%";
-                percentText.textContent = currentProgress.toFixed(0) + "%";
-            }
-        }, 400);
-    }
-
-    // 綁定所有標記了 data-progress="true" 的表單
-    const forms = document.querySelectorAll('form[data-progress="true"]');
-    forms.forEach((form) => {
-        form.addEventListener("submit", function (e) {
-            // 判斷是哪一種 form（上傳 or 問答）
-            let mode = "other";
-            const action = form.getAttribute("action") || "";
-            if (action.includes("/graphrag/upload")) {
-                mode = "upload";
-            } else if (action.includes("/graphrag/ask")) {
-                mode = "ask";
-            }
-            startProgress(mode);
-        });
-    });
-});
-</script>
-
-
-<body>
 <div class="page-container">
 
     <header class="page-header">
         <div>
-            <h1 class="page-title">合約知識圖譜平台</h1>
+            <h1 class="page-title">
+                {{ project_name }} — 合約知識圖譜平台
+            </h1>
             <p class="page-subtitle">
-                上傳工程合約與相關文件，建立知識圖譜，並由 AI 法務助理回答合約問題。
+                工程案：{{ project_name }} ｜ 豐譽聯合工程智慧合約平台。
             </p>
         </div>
     </header>
@@ -98,29 +37,28 @@ document.addEventListener("DOMContentLoaded", function () {
     <div class="page-grid">
 
         <!-- 左邊：資料管理 -->
-        <section class="card">
+        <section class="card card-soft">
             <h2 class="card-title">資料管理</h2>
             <p class="card-subtitle">
                 第一次請先上傳主文件建立知識圖譜，之後新增檔案也使用同一按鈕進行更新。
             </p>
 
-            <!-- 上傳 / 更新 文件，一個表單 -->
             <div class="card-section">
                 <h3 class="section-label">上傳 / 更新文件</h3>
-                <form action="/graphrag/upload"
-                    method="post"
-                    enctype="multipart/form-data"
-                    class="form-vertical"
-                    data-progress="true">
+                <form action="/projects/{{ project_id }}/graphrag/upload"
+                      method="post"
+                      enctype="multipart/form-data"
+                      class="form-vertical"
+                      data-progress="true">
 
                     <label class="field-label" for="upload">選擇檔案</label>
                     <input id="upload"
-                        type="file"
-                        name="upload"
-                        class="input-file"
-                        required>
+                           type="file"
+                           name="upload"
+                           class="input-file"
+                           required>
 
-                    <p class="hint-text">
+                    <p class="section-helper">
                         支援 PDF / TXT 檔案。<br>
                         {% if has_knowledge %}
                             目前已建立知識圖譜，上傳新檔案後，系統會重新整理所有文件並更新關聯。
@@ -129,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         {% endif %}
                     </p>
 
-                    <button type="submit" class="btn-primary">
+                    <button type="submit" class="btn btn-soft">
                         {% if has_knowledge %}
                             更新文件（上傳並更新知識圖譜）
                         {% else %}
@@ -139,7 +77,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 </form>
             </div>
 
-            <!-- 已納入知識圖譜的文件列表：你之前那一段可以保留 -->
             <div class="card-section">
                 <h3 class="section-label">已納入知識圖譜的文件</h3>
                 {% if knowledge_files %}
@@ -170,41 +107,54 @@ document.addEventListener("DOMContentLoaded", function () {
         </section>
 
         <!-- 右邊：AI 問答 -->
-        <section class="card">
+        <section class="card card-accent">
             <h2 class="card-title">AI 法務助理問答區</h2>
             <p class="card-subtitle">
                 請輸入與工程合約相關的問題，系統會根據知識圖譜進行 Local / Global 查詢並回覆。
             </p>
 
             <div class="card-section query-layout">
-                <div class="query-input">
-                    <form action="/graphrag/ask" method="post" class="form-vertical" data-progress="true">
+
+                <!-- 左側：輸入問題 -->
+                <div class="query-input-card">
+                    <form action="/projects/{{ project_id }}/graphrag/ask"
+                          method="post"
+                          class="form-vertical"
+                          data-progress="true">
+
                         <label for="question" class="field-label">問題內容</label>
                         <textarea id="question"
                                   name="question"
                                   rows="5"
                                   class="textarea"
-                                  placeholder="例如：若業主延遲付款，我方可以主張哪些違約責任？"></textarea>
+                                  placeholder="例如：若業主延遲付款，我方可以主張哪些違約責任？">{{ question or "" }}</textarea>
 
                         <div class="query-mode-row">
                             <span class="field-label">查詢模式</span>
                             <label class="radio-label">
-                                <input type="radio" name="mode" value="local" checked>
+                                <input type="radio"
+                                       name="mode"
+                                       value="local"
+                                       {% if mode != "global" %}checked{% endif %}>
                                 <span>Local（條文細節、精準查詢）</span>
                             </label>
                             <label class="radio-label">
-                                <input type="radio" name="mode" value="global">
+                                <input type="radio"
+                                       name="mode"
+                                       value="global"
+                                       {% if mode == "global" %}checked{% endif %}>
                                 <span>Global（整體風險與總結）</span>
                             </label>
                         </div>
 
                         <div class="query-actions">
-                            <button type="submit" class="btn-primary">送出問題</button>
+                            <button type="submit" class="btn btn-primary">送出問題</button>
                         </div>
                     </form>
                 </div>
 
-                <div class="query-answer">
+                <!-- 右側：回答 / 歷史 -->
+                <div class="query-answer-card query-answer">
                     <h3 class="section-label">AI 回答</h3>
 
                     {% if history %}
@@ -216,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                             {{ "Local" if item.mode == "local" else "Global" }}
                                         </span>
                                         <span class="chat-time">
-                                            約 {{ "%.2f"|format(item.elapsed) }} 秒
+                                            約 {{ item.elapsed or "?" }} 秒
                                         </span>
                                     </div>
 
@@ -226,7 +176,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                                     <pre class="chat-answer">A：{{ item.answer }}</pre>
 
-                                    {# 有技術日誌的話，做成可收合區塊 #}
                                     {% if item.logs %}
                                         <details class="chat-logs">
                                             <summary>顯示技術細節（GraphRAG 日誌）</summary>
@@ -237,21 +186,74 @@ document.addEventListener("DOMContentLoaded", function () {
                             {% endfor %}
                         </div>
                     {% elif answer %}
-                        <!-- 如果沒有 history 但有單次 answer（保險用） -->
                         <div class="answer-box">
                             <pre class="answer-text">{{ answer }}</pre>
                         </div>
                     {% else %}
                         <p class="answer-placeholder">
                             送出問題後，AI 回覆會顯示在這裡。<br>
-                            建議先上傳文件並執行「執行建圖（Index）」以取得較完整的答案。
+                            建議先上傳文件並執行建圖，以取得較完整的答案。
                         </p>
                     {% endif %}
                 </div>
+
             </div>
         </section>
 
     </div>
 </div>
-</body>
-</html>
+
+<!-- 進度條腳本 -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const overlay = document.getElementById("progress-overlay");
+    const fill = document.getElementById("progress-fill");
+    const percentText = document.getElementById("progress-percent");
+    const desc = document.getElementById("progress-desc");
+
+    let currentProgress = 10;
+    let timer = null;
+
+    function startProgress(mode) {
+        if (mode === "upload") {
+            desc.textContent = "正在上傳文件並更新知識圖譜，請稍候…";
+        } else if (mode === "ask") {
+            desc.textContent = "AI 正在分析您的問題並查詢知識圖譜，請稍候…";
+        } else {
+            desc.textContent = "正在處理您的請求，請稍候…";
+        }
+
+        overlay.style.display = "flex";
+        currentProgress = 10;
+        fill.style.width = currentProgress + "%";
+        percentText.textContent = currentProgress + "%";
+
+        if (timer) clearInterval(timer);
+
+        timer = setInterval(() => {
+            if (currentProgress < 90) {
+                const step = Math.max(0.3, (95 - currentProgress) / 30);
+                currentProgress = Math.min(90, currentProgress + step);
+                fill.style.width = currentProgress.toFixed(1) + "%";
+                percentText.textContent = currentProgress.toFixed(0) + "%";
+            }
+        }, 400);
+    }
+
+    const forms = document.querySelectorAll('form[data-progress="true"]');
+    forms.forEach((form) => {
+        form.addEventListener("submit", function () {
+            let mode = "other";
+            const action = form.getAttribute("action") || "";
+            if (action.includes("/graphrag/upload")) {
+                mode = "upload";
+            } else if (action.includes("/graphrag/ask")) {
+                mode = "ask";
+            }
+            startProgress(mode);
+        });
+    });
+});
+</script>
+
+{% endblock %}

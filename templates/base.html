@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}豐譽聯合工程股份有限公司｜合約知識圖譜{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo-dot"></div>
+            <div class="header-text">
+                <div class="brand-main">豐譽聯合工程股份有限公司</div>
+                <div class="brand-sub">Feng Yu Engineering · 智慧合約知識圖譜平台</div>
+            </div>
+        </div>
+
+        <nav class="header-nav">
+            <a href="/projects" class="nav-link">工程案一覽</a>
+
+            {# 如果有 project_id，就指向該案；在列表頁就指向第一個工程案；否則回 /projects #}
+            {% if project_id is defined %}
+                <a href="/projects/{{ project_id }}/graphrag" class="nav-link">
+                    知識圖譜 &amp; QA
+                </a>
+            {% elif projects is defined and projects|length > 0 %}
+                <a href="/projects/{{ projects[0].id }}/graphrag" class="nav-link">
+                    知識圖譜 &amp; QA
+                </a>
+            {% else %}
+                <a href="/projects" class="nav-link">
+                    知識圖譜 &amp; QA
+                </a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="app-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="app-footer">
+        © 2025 豐譽聯合工程股份有限公司 · Internal Prototype
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,2238 @@
+2025-12-11 16:54:27.0035 - INFO - graphrag.index.validate_config - Embedding LLM Config Params Validated
+2025-12-11 16:54:27.0035 - INFO - graphrag.cli.index - Starting pipeline run. False
+2025-12-11 16:54:27.0036 - INFO - graphrag.cli.index - Using default configuration: {
+    "root_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1",
+    "models": {
+        "default_chat_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_chat",
+            "model_provider": "openai",
+            "model": "qwen2.5:7b-instruct",
+            "encoding_model": "cl100k_base",
+            "api_base": "http://localhost:11434/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": false,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "exponential_backoff",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        },
+        "default_embedding_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_embedding",
+            "model_provider": "openai",
+            "model": "bge-m3",
+            "encoding_model": "cl100k_base",
+            "api_base": "http://localhost:11434/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": null,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "exponential_backoff",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        }
+    },
+    "input": {
+        "storage": {
+            "type": "file",
+            "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\input",
+            "storage_account_blob_url": null,
+            "cosmosdb_account_url": null
+        },
+        "file_type": "text",
+        "encoding": "utf-8",
+        "file_pattern": ".*\\.txt$",
+        "file_filter": null,
+        "text_column": "text",
+        "title_column": null,
+        "metadata": null
+    },
+    "chunks": {
+        "size": 300,
+        "overlap": 100,
+        "group_by_columns": [
+            "id"
+        ],
+        "strategy": "tokens",
+        "encoding_model": "cl100k_base",
+        "prepend_metadata": false,
+        "chunk_size_includes_metadata": false
+    },
+    "output": {
+        "type": "file",
+        "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "outputs": null,
+    "update_index_output": {
+        "type": "file",
+        "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\update_output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "cache": {
+        "type": "file",
+        "base_dir": "cache",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "reporting": {
+        "type": "file",
+        "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\logs",
+        "storage_account_blob_url": null
+    },
+    "vector_store": {
+        "default_vector_store": {
+            "type": "lancedb",
+            "db_uri": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\output\\lancedb",
+            "url": null,
+            "audience": null,
+            "container_name": "==== REDACTED ====",
+            "database_name": null,
+            "overwrite": true,
+            "embeddings_schema": {}
+        }
+    },
+    "workflows": null,
+    "embed_text": {
+        "model_id": "default_embedding_model",
+        "vector_store_id": "default_vector_store",
+        "batch_size": 16,
+        "batch_max_tokens": 8191,
+        "names": [
+            "entity.description",
+            "community.full_content",
+            "text_unit.text"
+        ],
+        "strategy": null
+    },
+    "extract_graph": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_graph.txt",
+        "entity_types": [
+            "organization",
+            "person",
+            "geo",
+            "event"
+        ],
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "summarize_descriptions": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/summarize_descriptions.txt",
+        "max_length": 500,
+        "max_input_tokens": 4000,
+        "strategy": null
+    },
+    "extract_graph_nlp": {
+        "normalize_edge_weights": true,
+        "text_analyzer": {
+            "extractor_type": "regex_english",
+            "model_name": "en_core_web_md",
+            "max_word_length": 15,
+            "word_delimiter": " ",
+            "include_named_entities": true,
+            "exclude_nouns": [
+                "stuff",
+                "thing",
+                "things",
+                "bunch",
+                "bit",
+                "bits",
+                "people",
+                "person",
+                "okay",
+                "hey",
+                "hi",
+                "hello",
+                "laughter",
+                "oh"
+            ],
+            "exclude_entity_tags": [
+                "DATE"
+            ],
+            "exclude_pos_tags": [
+                "DET",
+                "PRON",
+                "INTJ",
+                "X"
+            ],
+            "noun_phrase_tags": [
+                "PROPN",
+                "NOUNS"
+            ],
+            "noun_phrase_grammars": {
+                "PROPN,PROPN": "PROPN",
+                "NOUN,NOUN": "NOUNS",
+                "NOUNS,NOUN": "NOUNS",
+                "ADJ,ADJ": "ADJ",
+                "ADJ,NOUN": "NOUNS"
+            }
+        },
+        "concurrent_requests": 25,
+        "async_mode": "threaded"
+    },
+    "prune_graph": {
+        "min_node_freq": 2,
+        "max_node_freq_std": null,
+        "min_node_degree": 1,
+        "max_node_degree_std": null,
+        "min_edge_weight_pct": 40.0,
+        "remove_ego_nodes": true,
+        "lcc_only": false
+    },
+    "cluster_graph": {
+        "max_cluster_size": 10,
+        "use_lcc": true,
+        "seed": 3735928559
+    },
+    "extract_claims": {
+        "enabled": false,
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_claims.txt",
+        "description": "Any claims or facts that could be relevant to information discovery.",
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "community_reports": {
+        "model_id": "default_chat_model",
+        "graph_prompt": "prompts/community_report_graph.txt",
+        "text_prompt": "prompts/community_report_text.txt",
+        "max_length": 2000,
+        "max_input_length": 8000,
+        "strategy": null
+    },
+    "embed_graph": {
+        "enabled": false,
+        "dimensions": 1536,
+        "num_walks": 10,
+        "walk_length": 40,
+        "window_size": 2,
+        "iterations": 3,
+        "random_seed": 597832,
+        "use_lcc": true
+    },
+    "umap": {
+        "enabled": false
+    },
+    "snapshots": {
+        "embeddings": false,
+        "graphml": false,
+        "raw_graph": false
+    },
+    "local_search": {
+        "prompt": "prompts/local_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "text_unit_prop": 0.5,
+        "community_prop": 0.15,
+        "conversation_history_max_turns": 5,
+        "top_k_entities": 10,
+        "top_k_relationships": 10,
+        "max_context_tokens": 12000
+    },
+    "global_search": {
+        "map_prompt": "prompts/global_search_map_system_prompt.txt",
+        "reduce_prompt": "prompts/global_search_reduce_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "knowledge_prompt": "prompts/global_search_knowledge_system_prompt.txt",
+        "max_context_tokens": 12000,
+        "data_max_tokens": 12000,
+        "map_max_length": 1000,
+        "reduce_max_length": 2000,
+        "dynamic_search_threshold": 1,
+        "dynamic_search_keep_parent": false,
+        "dynamic_search_num_repeats": 1,
+        "dynamic_search_use_summary": false,
+        "dynamic_search_max_level": 2
+    },
+    "drift_search": {
+        "prompt": "prompts/drift_search_system_prompt.txt",
+        "reduce_prompt": "prompts/drift_search_reduce_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "data_max_tokens": 12000,
+        "reduce_max_tokens": null,
+        "reduce_temperature": 0,
+        "reduce_max_completion_tokens": null,
+        "concurrency": 32,
+        "drift_k_followups": 20,
+        "primer_folds": 5,
+        "primer_llm_max_tokens": 12000,
+        "n_depth": 3,
+        "local_search_text_unit_prop": 0.9,
+        "local_search_community_prop": 0.1,
+        "local_search_top_k_mapped_entities": 10,
+        "local_search_top_k_relationships": 10,
+        "local_search_max_data_tokens": 12000,
+        "local_search_temperature": 0,
+        "local_search_top_p": 1,
+        "local_search_n": 1,
+        "local_search_llm_max_gen_tokens": null,
+        "local_search_llm_max_gen_completion_tokens": null
+    },
+    "basic_search": {
+        "prompt": "prompts/basic_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "k": 10,
+        "max_context_tokens": 12000
+    }
+}
+2025-12-11 16:54:27.0051 - INFO - graphrag.api.index - Initializing indexing pipeline...
+2025-12-11 16:54:27.0051 - INFO - graphrag.index.workflows.factory - Creating pipeline with workflows: ['load_input_documents', 'create_base_text_units', 'create_final_documents', 'extract_graph', 'finalize_graph', 'extract_covariates', 'create_communities', 'create_final_text_units', 'create_community_reports', 'generate_text_embeddings']
+2025-12-11 16:54:27.0051 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\input
+2025-12-11 16:54:27.0051 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\output
+2025-12-11 16:54:27.0051 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1
+2025-12-11 16:54:27.0051 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\cache
+2025-12-11 16:54:27.0051 - INFO - graphrag.index.run.run_pipeline - Running standard indexing.
+2025-12-11 16:54:27.0051 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at 
+2025-12-11 16:54:27.0067 - INFO - graphrag.index.run.run_pipeline - Executing pipeline...
+2025-12-11 16:54:27.0067 - INFO - graphrag.index.input.factory - loading input from root_dir=C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\input
+2025-12-11 16:54:27.0067 - INFO - graphrag.index.input.factory - Loading Input InputFileType.text
+2025-12-11 16:54:27.0068 - INFO - graphrag.storage.file_pipeline_storage - search C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\input for files matching .*\.txt$
+2025-12-11 16:54:28.0052 - INFO - graphrag.index.input.util - Found 373 InputFileType.text files, loading 373
+2025-12-11 16:54:28.0052 - INFO - graphrag.index.input.util - Total number of unfiltered InputFileType.text rows: 373
+2025-12-11 16:54:28.0052 - INFO - graphrag.index.workflows.load_input_documents - Final # of rows loaded: 373
+2025-12-11 16:54:28.0086 - INFO - graphrag.api.index - Workflow load_input_documents completed successfully
+2025-12-11 16:54:28.0103 - INFO - graphrag.index.workflows.create_base_text_units - Workflow started: create_base_text_units
+2025-12-11 16:54:28.0103 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-12-11 16:54:28.0134 - INFO - graphrag.index.workflows.create_base_text_units - Starting chunking process for 373 documents
+2025-12-11 16:54:28.0137 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  1/373
+2025-12-11 16:54:28.0137 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  2/373
+2025-12-11 16:54:28.0138 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  3/373
+2025-12-11 16:54:28.0139 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  4/373
+2025-12-11 16:54:28.0139 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  5/373
+2025-12-11 16:54:28.0140 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  6/373
+2025-12-11 16:54:28.0140 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  7/373
+2025-12-11 16:54:28.0141 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  8/373
+2025-12-11 16:54:28.0141 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  9/373
+2025-12-11 16:54:28.0142 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  10/373
+2025-12-11 16:54:28.0142 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  11/373
+2025-12-11 16:54:28.0143 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  12/373
+2025-12-11 16:54:28.0143 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  13/373
+2025-12-11 16:54:28.0144 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  14/373
+2025-12-11 16:54:28.0144 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  15/373
+2025-12-11 16:54:28.0145 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  16/373
+2025-12-11 16:54:28.0145 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  17/373
+2025-12-11 16:54:28.0146 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  18/373
+2025-12-11 16:54:28.0146 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  19/373
+2025-12-11 16:54:28.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  20/373
+2025-12-11 16:54:28.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  21/373
+2025-12-11 16:54:28.0148 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  22/373
+2025-12-11 16:54:28.0148 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  23/373
+2025-12-11 16:54:28.0149 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  24/373
+2025-12-11 16:54:28.0149 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  25/373
+2025-12-11 16:54:28.0150 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  26/373
+2025-12-11 16:54:28.0150 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  27/373
+2025-12-11 16:54:28.0151 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  28/373
+2025-12-11 16:54:28.0151 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  29/373
+2025-12-11 16:54:28.0153 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  30/373
+2025-12-11 16:54:28.0154 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  31/373
+2025-12-11 16:54:28.0154 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  32/373
+2025-12-11 16:54:28.0154 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  33/373
+2025-12-11 16:54:28.0154 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  34/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  35/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  36/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  37/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  38/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  39/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  40/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  41/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  42/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  43/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  44/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  45/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  46/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  47/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  48/373
+2025-12-11 16:54:28.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  49/373
+2025-12-11 16:54:28.0184 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  50/373
+2025-12-11 16:54:28.0185 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  51/373
+2025-12-11 16:54:28.0186 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  52/373
+2025-12-11 16:54:28.0186 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  53/373
+2025-12-11 16:54:28.0187 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  54/373
+2025-12-11 16:54:28.0188 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  55/373
+2025-12-11 16:54:28.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  56/373
+2025-12-11 16:54:28.0190 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  57/373
+2025-12-11 16:54:28.0191 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  58/373
+2025-12-11 16:54:28.0191 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  59/373
+2025-12-11 16:54:28.0192 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  60/373
+2025-12-11 16:54:28.0193 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  61/373
+2025-12-11 16:54:28.0194 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  62/373
+2025-12-11 16:54:28.0195 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  63/373
+2025-12-11 16:54:28.0196 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  64/373
+2025-12-11 16:54:28.0197 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  65/373
+2025-12-11 16:54:28.0198 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  66/373
+2025-12-11 16:54:28.0199 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  67/373
+2025-12-11 16:54:28.0199 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  68/373
+2025-12-11 16:54:28.0200 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  69/373
+2025-12-11 16:54:28.0201 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  70/373
+2025-12-11 16:54:28.0202 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  71/373
+2025-12-11 16:54:28.0203 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  72/373
+2025-12-11 16:54:28.0203 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  73/373
+2025-12-11 16:54:28.0204 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  74/373
+2025-12-11 16:54:28.0205 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  75/373
+2025-12-11 16:54:28.0206 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  76/373
+2025-12-11 16:54:28.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  77/373
+2025-12-11 16:54:28.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  78/373
+2025-12-11 16:54:28.0208 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  79/373
+2025-12-11 16:54:28.0209 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  80/373
+2025-12-11 16:54:28.0210 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  81/373
+2025-12-11 16:54:28.0211 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  82/373
+2025-12-11 16:54:28.0212 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  83/373
+2025-12-11 16:54:28.0213 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  84/373
+2025-12-11 16:54:28.0214 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  85/373
+2025-12-11 16:54:28.0214 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  86/373
+2025-12-11 16:54:28.0215 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  87/373
+2025-12-11 16:54:28.0216 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  88/373
+2025-12-11 16:54:28.0217 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  89/373
+2025-12-11 16:54:28.0218 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  90/373
+2025-12-11 16:54:28.0219 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  91/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  92/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  93/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  94/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  95/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  96/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  97/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  98/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  99/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  100/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  101/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  102/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  103/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  104/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  105/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  106/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  107/373
+2025-12-11 16:54:28.0220 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  108/373
+2025-12-11 16:54:28.0235 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  109/373
+2025-12-11 16:54:28.0236 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  110/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  111/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  112/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  113/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  114/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  115/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  116/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  117/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  118/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  119/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  120/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  121/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  122/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  123/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  124/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  125/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  126/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  127/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  128/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  129/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  130/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  131/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  132/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  133/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  134/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  135/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  136/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  137/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  138/373
+2025-12-11 16:54:28.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  139/373
+2025-12-11 16:54:28.0251 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  140/373
+2025-12-11 16:54:28.0251 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  141/373
+2025-12-11 16:54:28.0252 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  142/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  143/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  144/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  145/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  146/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  147/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  148/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  149/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  150/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  151/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  152/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  153/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  154/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  155/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  156/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  157/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  158/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  159/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  160/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  161/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  162/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  163/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  164/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  165/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  166/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  167/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  168/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  169/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  170/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  171/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  172/373
+2025-12-11 16:54:28.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  173/373
+2025-12-11 16:54:28.0268 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  174/373
+2025-12-11 16:54:28.0268 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  175/373
+2025-12-11 16:54:28.0270 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  176/373
+2025-12-11 16:54:28.0270 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  177/373
+2025-12-11 16:54:28.0272 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  178/373
+2025-12-11 16:54:28.0273 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  179/373
+2025-12-11 16:54:28.0278 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  180/373
+2025-12-11 16:54:28.0281 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  181/373
+2025-12-11 16:54:28.0284 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  182/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  183/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  184/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  185/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  186/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  187/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  188/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  189/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  190/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  191/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  192/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  193/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  194/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  195/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  196/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  197/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  198/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  199/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  200/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  201/373
+2025-12-11 16:54:28.0286 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  202/373
+2025-12-11 16:54:28.0302 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  203/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  204/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  205/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  206/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  207/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  208/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  209/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  210/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  211/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  212/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  213/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  214/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  215/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  216/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  217/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  218/373
+2025-12-11 16:54:28.0303 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  219/373
+2025-12-11 16:54:28.0317 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  220/373
+2025-12-11 16:54:28.0317 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  221/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  222/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  223/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  224/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  225/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  226/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  227/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  228/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  229/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  230/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  231/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  232/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  233/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  234/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  235/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  236/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  237/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  238/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  239/373
+2025-12-11 16:54:28.0319 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  240/373
+2025-12-11 16:54:28.0335 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  241/373
+2025-12-11 16:54:28.0336 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  242/373
+2025-12-11 16:54:28.0337 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  243/373
+2025-12-11 16:54:28.0338 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  244/373
+2025-12-11 16:54:28.0338 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  245/373
+2025-12-11 16:54:28.0339 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  246/373
+2025-12-11 16:54:28.0340 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  247/373
+2025-12-11 16:54:28.0341 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  248/373
+2025-12-11 16:54:28.0342 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  249/373
+2025-12-11 16:54:28.0342 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  250/373
+2025-12-11 16:54:28.0343 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  251/373
+2025-12-11 16:54:28.0344 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  252/373
+2025-12-11 16:54:28.0345 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  253/373
+2025-12-11 16:54:28.0345 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  254/373
+2025-12-11 16:54:28.0346 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  255/373
+2025-12-11 16:54:28.0347 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  256/373
+2025-12-11 16:54:28.0348 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  257/373
+2025-12-11 16:54:28.0349 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  258/373
+2025-12-11 16:54:28.0349 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  259/373
+2025-12-11 16:54:28.0350 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  260/373
+2025-12-11 16:54:28.0351 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  261/373
+2025-12-11 16:54:28.0352 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  262/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  263/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  264/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  265/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  266/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  267/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  268/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  269/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  270/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  271/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  272/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  273/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  274/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  275/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  276/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  277/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  278/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  279/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  280/373
+2025-12-11 16:54:28.0353 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  281/373
+2025-12-11 16:54:28.0368 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  282/373
+2025-12-11 16:54:28.0369 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  283/373
+2025-12-11 16:54:28.0370 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  284/373
+2025-12-11 16:54:28.0370 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  285/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  286/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  287/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  288/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  289/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  290/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  291/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  292/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  293/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  294/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  295/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  296/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  297/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  298/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  299/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  300/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  301/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  302/373
+2025-12-11 16:54:28.0371 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  303/373
+2025-12-11 16:54:28.0386 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  304/373
+2025-12-11 16:54:28.0386 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  305/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  306/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  307/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  308/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  309/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  310/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  311/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  312/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  313/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  314/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  315/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  316/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  317/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  318/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  319/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  320/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  321/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  322/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  323/373
+2025-12-11 16:54:28.0387 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  324/373
+2025-12-11 16:54:28.0402 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  325/373
+2025-12-11 16:54:28.0403 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  326/373
+2025-12-11 16:54:28.0404 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  327/373
+2025-12-11 16:54:28.0405 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  328/373
+2025-12-11 16:54:28.0406 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  329/373
+2025-12-11 16:54:28.0407 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  330/373
+2025-12-11 16:54:28.0407 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  331/373
+2025-12-11 16:54:28.0408 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  332/373
+2025-12-11 16:54:28.0409 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  333/373
+2025-12-11 16:54:28.0410 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  334/373
+2025-12-11 16:54:28.0410 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  335/373
+2025-12-11 16:54:28.0411 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  336/373
+2025-12-11 16:54:28.0412 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  337/373
+2025-12-11 16:54:28.0413 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  338/373
+2025-12-11 16:54:28.0414 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  339/373
+2025-12-11 16:54:28.0414 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  340/373
+2025-12-11 16:54:28.0415 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  341/373
+2025-12-11 16:54:28.0416 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  342/373
+2025-12-11 16:54:28.0417 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  343/373
+2025-12-11 16:54:28.0418 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  344/373
+2025-12-11 16:54:28.0419 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  345/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  346/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  347/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  348/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  349/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  350/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  351/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  352/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  353/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  354/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  355/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  356/373
+2025-12-11 16:54:28.0420 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  357/373
+2025-12-11 16:54:28.0435 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  358/373
+2025-12-11 16:54:28.0436 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  359/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  360/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  361/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  362/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  363/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  364/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  365/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  366/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  367/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  368/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  369/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  370/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  371/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  372/373
+2025-12-11 16:54:28.0437 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  373/373
+2025-12-11 16:54:28.0484 - INFO - graphrag.index.workflows.create_base_text_units - Workflow completed: create_base_text_units
+2025-12-11 16:54:28.0484 - INFO - graphrag.api.index - Workflow create_base_text_units completed successfully
+2025-12-11 16:54:28.0487 - INFO - graphrag.index.workflows.create_final_documents - Workflow started: create_final_documents
+2025-12-11 16:54:28.0487 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-12-11 16:54:28.0487 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-12-11 16:54:28.0529 - INFO - graphrag.index.workflows.create_final_documents - Workflow completed: create_final_documents
+2025-12-11 16:54:28.0529 - INFO - graphrag.api.index - Workflow create_final_documents completed successfully
+2025-12-11 16:54:28.0537 - INFO - graphrag.index.workflows.extract_graph - Workflow started: extract_graph
+2025-12-11 16:54:28.0537 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-12-11 16:54:28.0544 - ERROR - graphrag.index.run.run_pipeline - error running workflow extract_graph
+Traceback (most recent call last):
+  File "C:\Users\lxy030321\graphrag-engineering-contract-analysis\.venv\Lib\site-packages\graphrag\index\run\run_pipeline.py", line 121, in _run_pipeline
+    result = await workflow_function(config, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\graphrag-engineering-contract-analysis\.venv\Lib\site-packages\graphrag\index\workflows\extract_graph.py", line 39, in run_workflow
+    extraction_strategy = config.extract_graph.resolved_strategy(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\graphrag-engineering-contract-analysis\.venv\Lib\site-packages\graphrag\config\models\extract_graph_config.py", line 49, in resolved_strategy
+    "extraction_prompt": (Path(root_dir) / self.prompt).read_text(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\prompts\\extract_graph.txt'
+2025-12-11 16:54:28.0562 - ERROR - graphrag.api.index - Workflow extract_graph completed with errors
+2025-12-11 16:54:28.0567 - ERROR - graphrag.cli.index - Errors occurred during the pipeline run, see logs for more details.
+2025-12-11 16:54:51.0765 - INFO - graphrag.index.validate_config - Embedding LLM Config Params Validated
+2025-12-11 16:54:51.0765 - INFO - graphrag.cli.index - Starting pipeline run. False
+2025-12-11 16:54:51.0766 - INFO - graphrag.cli.index - Using default configuration: {
+    "root_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1",
+    "models": {
+        "default_chat_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_chat",
+            "model_provider": "openai",
+            "model": "qwen2.5:7b-instruct",
+            "encoding_model": "cl100k_base",
+            "api_base": "http://localhost:11434/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": false,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "exponential_backoff",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        },
+        "default_embedding_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_embedding",
+            "model_provider": "openai",
+            "model": "bge-m3",
+            "encoding_model": "cl100k_base",
+            "api_base": "http://localhost:11434/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": null,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "exponential_backoff",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        }
+    },
+    "input": {
+        "storage": {
+            "type": "file",
+            "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\input",
+            "storage_account_blob_url": null,
+            "cosmosdb_account_url": null
+        },
+        "file_type": "text",
+        "encoding": "utf-8",
+        "file_pattern": ".*\\.txt$",
+        "file_filter": null,
+        "text_column": "text",
+        "title_column": null,
+        "metadata": null
+    },
+    "chunks": {
+        "size": 300,
+        "overlap": 100,
+        "group_by_columns": [
+            "id"
+        ],
+        "strategy": "tokens",
+        "encoding_model": "cl100k_base",
+        "prepend_metadata": false,
+        "chunk_size_includes_metadata": false
+    },
+    "output": {
+        "type": "file",
+        "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "outputs": null,
+    "update_index_output": {
+        "type": "file",
+        "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\update_output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "cache": {
+        "type": "file",
+        "base_dir": "cache",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "reporting": {
+        "type": "file",
+        "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\logs",
+        "storage_account_blob_url": null
+    },
+    "vector_store": {
+        "default_vector_store": {
+            "type": "lancedb",
+            "db_uri": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\output\\lancedb",
+            "url": null,
+            "audience": null,
+            "container_name": "==== REDACTED ====",
+            "database_name": null,
+            "overwrite": true,
+            "embeddings_schema": {}
+        }
+    },
+    "workflows": null,
+    "embed_text": {
+        "model_id": "default_embedding_model",
+        "vector_store_id": "default_vector_store",
+        "batch_size": 16,
+        "batch_max_tokens": 8191,
+        "names": [
+            "entity.description",
+            "community.full_content",
+            "text_unit.text"
+        ],
+        "strategy": null
+    },
+    "extract_graph": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_graph.txt",
+        "entity_types": [
+            "organization",
+            "person",
+            "geo",
+            "event"
+        ],
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "summarize_descriptions": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/summarize_descriptions.txt",
+        "max_length": 500,
+        "max_input_tokens": 4000,
+        "strategy": null
+    },
+    "extract_graph_nlp": {
+        "normalize_edge_weights": true,
+        "text_analyzer": {
+            "extractor_type": "regex_english",
+            "model_name": "en_core_web_md",
+            "max_word_length": 15,
+            "word_delimiter": " ",
+            "include_named_entities": true,
+            "exclude_nouns": [
+                "stuff",
+                "thing",
+                "things",
+                "bunch",
+                "bit",
+                "bits",
+                "people",
+                "person",
+                "okay",
+                "hey",
+                "hi",
+                "hello",
+                "laughter",
+                "oh"
+            ],
+            "exclude_entity_tags": [
+                "DATE"
+            ],
+            "exclude_pos_tags": [
+                "DET",
+                "PRON",
+                "INTJ",
+                "X"
+            ],
+            "noun_phrase_tags": [
+                "PROPN",
+                "NOUNS"
+            ],
+            "noun_phrase_grammars": {
+                "PROPN,PROPN": "PROPN",
+                "NOUN,NOUN": "NOUNS",
+                "NOUNS,NOUN": "NOUNS",
+                "ADJ,ADJ": "ADJ",
+                "ADJ,NOUN": "NOUNS"
+            }
+        },
+        "concurrent_requests": 25,
+        "async_mode": "threaded"
+    },
+    "prune_graph": {
+        "min_node_freq": 2,
+        "max_node_freq_std": null,
+        "min_node_degree": 1,
+        "max_node_degree_std": null,
+        "min_edge_weight_pct": 40.0,
+        "remove_ego_nodes": true,
+        "lcc_only": false
+    },
+    "cluster_graph": {
+        "max_cluster_size": 10,
+        "use_lcc": true,
+        "seed": 3735928559
+    },
+    "extract_claims": {
+        "enabled": false,
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_claims.txt",
+        "description": "Any claims or facts that could be relevant to information discovery.",
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "community_reports": {
+        "model_id": "default_chat_model",
+        "graph_prompt": "prompts/community_report_graph.txt",
+        "text_prompt": "prompts/community_report_text.txt",
+        "max_length": 2000,
+        "max_input_length": 8000,
+        "strategy": null
+    },
+    "embed_graph": {
+        "enabled": false,
+        "dimensions": 1536,
+        "num_walks": 10,
+        "walk_length": 40,
+        "window_size": 2,
+        "iterations": 3,
+        "random_seed": 597832,
+        "use_lcc": true
+    },
+    "umap": {
+        "enabled": false
+    },
+    "snapshots": {
+        "embeddings": false,
+        "graphml": false,
+        "raw_graph": false
+    },
+    "local_search": {
+        "prompt": "prompts/local_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "text_unit_prop": 0.5,
+        "community_prop": 0.15,
+        "conversation_history_max_turns": 5,
+        "top_k_entities": 10,
+        "top_k_relationships": 10,
+        "max_context_tokens": 12000
+    },
+    "global_search": {
+        "map_prompt": "prompts/global_search_map_system_prompt.txt",
+        "reduce_prompt": "prompts/global_search_reduce_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "knowledge_prompt": "prompts/global_search_knowledge_system_prompt.txt",
+        "max_context_tokens": 12000,
+        "data_max_tokens": 12000,
+        "map_max_length": 1000,
+        "reduce_max_length": 2000,
+        "dynamic_search_threshold": 1,
+        "dynamic_search_keep_parent": false,
+        "dynamic_search_num_repeats": 1,
+        "dynamic_search_use_summary": false,
+        "dynamic_search_max_level": 2
+    },
+    "drift_search": {
+        "prompt": "prompts/drift_search_system_prompt.txt",
+        "reduce_prompt": "prompts/drift_search_reduce_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "data_max_tokens": 12000,
+        "reduce_max_tokens": null,
+        "reduce_temperature": 0,
+        "reduce_max_completion_tokens": null,
+        "concurrency": 32,
+        "drift_k_followups": 20,
+        "primer_folds": 5,
+        "primer_llm_max_tokens": 12000,
+        "n_depth": 3,
+        "local_search_text_unit_prop": 0.9,
+        "local_search_community_prop": 0.1,
+        "local_search_top_k_mapped_entities": 10,
+        "local_search_top_k_relationships": 10,
+        "local_search_max_data_tokens": 12000,
+        "local_search_temperature": 0,
+        "local_search_top_p": 1,
+        "local_search_n": 1,
+        "local_search_llm_max_gen_tokens": null,
+        "local_search_llm_max_gen_completion_tokens": null
+    },
+    "basic_search": {
+        "prompt": "prompts/basic_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "k": 10,
+        "max_context_tokens": 12000
+    }
+}
+2025-12-11 16:54:51.0773 - INFO - graphrag.api.index - Initializing indexing pipeline...
+2025-12-11 16:54:51.0773 - INFO - graphrag.index.workflows.factory - Creating pipeline with workflows: ['load_input_documents', 'create_base_text_units', 'create_final_documents', 'extract_graph', 'finalize_graph', 'extract_covariates', 'create_communities', 'create_final_text_units', 'create_community_reports', 'generate_text_embeddings']
+2025-12-11 16:54:51.0773 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\input
+2025-12-11 16:54:51.0774 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\output
+2025-12-11 16:54:51.0774 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1
+2025-12-11 16:54:51.0774 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\cache
+2025-12-11 16:54:51.0777 - INFO - graphrag.index.run.run_pipeline - Running standard indexing.
+2025-12-11 16:54:51.0777 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at 
+2025-12-11 16:54:51.0782 - INFO - graphrag.index.run.run_pipeline - Executing pipeline...
+2025-12-11 16:54:51.0782 - INFO - graphrag.index.input.factory - loading input from root_dir=C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\input
+2025-12-11 16:54:51.0782 - INFO - graphrag.index.input.factory - Loading Input InputFileType.text
+2025-12-11 16:54:51.0782 - INFO - graphrag.storage.file_pipeline_storage - search C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\input for files matching .*\.txt$
+2025-12-11 16:54:52.0903 - INFO - graphrag.index.input.util - Found 373 InputFileType.text files, loading 373
+2025-12-11 16:54:52.0909 - INFO - graphrag.index.input.util - Total number of unfiltered InputFileType.text rows: 373
+2025-12-11 16:54:52.0910 - INFO - graphrag.index.workflows.load_input_documents - Final # of rows loaded: 373
+2025-12-11 16:54:52.0921 - INFO - graphrag.api.index - Workflow load_input_documents completed successfully
+2025-12-11 16:54:52.0927 - INFO - graphrag.index.workflows.create_base_text_units - Workflow started: create_base_text_units
+2025-12-11 16:54:52.0928 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-12-11 16:54:52.0936 - INFO - graphrag.index.workflows.create_base_text_units - Starting chunking process for 373 documents
+2025-12-11 16:54:52.0937 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  1/373
+2025-12-11 16:54:52.0937 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  2/373
+2025-12-11 16:54:52.0938 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  3/373
+2025-12-11 16:54:52.0939 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  4/373
+2025-12-11 16:54:52.0939 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  5/373
+2025-12-11 16:54:52.0939 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  6/373
+2025-12-11 16:54:52.0939 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  7/373
+2025-12-11 16:54:52.0939 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  8/373
+2025-12-11 16:54:52.0939 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  9/373
+2025-12-11 16:54:52.0943 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  10/373
+2025-12-11 16:54:52.0945 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  11/373
+2025-12-11 16:54:52.0945 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  12/373
+2025-12-11 16:54:52.0947 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  13/373
+2025-12-11 16:54:52.0947 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  14/373
+2025-12-11 16:54:52.0949 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  15/373
+2025-12-11 16:54:52.0949 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  16/373
+2025-12-11 16:54:52.0949 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  17/373
+2025-12-11 16:54:52.0951 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  18/373
+2025-12-11 16:54:52.0951 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  19/373
+2025-12-11 16:54:52.0951 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  20/373
+2025-12-11 16:54:52.0953 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  21/373
+2025-12-11 16:54:52.0953 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  22/373
+2025-12-11 16:54:52.0954 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  23/373
+2025-12-11 16:54:52.0955 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  24/373
+2025-12-11 16:54:52.0959 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  25/373
+2025-12-11 16:54:52.0962 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  26/373
+2025-12-11 16:54:52.0965 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  27/373
+2025-12-11 16:54:52.0967 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  28/373
+2025-12-11 16:54:52.0968 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  29/373
+2025-12-11 16:54:52.0970 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  30/373
+2025-12-11 16:54:52.0971 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  31/373
+2025-12-11 16:54:52.0972 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  32/373
+2025-12-11 16:54:52.0973 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  33/373
+2025-12-11 16:54:52.0974 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  34/373
+2025-12-11 16:54:52.0976 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  35/373
+2025-12-11 16:54:52.0977 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  36/373
+2025-12-11 16:54:52.0979 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  37/373
+2025-12-11 16:54:52.0981 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  38/373
+2025-12-11 16:54:52.0982 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  39/373
+2025-12-11 16:54:52.0983 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  40/373
+2025-12-11 16:54:52.0984 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  41/373
+2025-12-11 16:54:52.0984 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  42/373
+2025-12-11 16:54:52.0985 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  43/373
+2025-12-11 16:54:52.0986 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  44/373
+2025-12-11 16:54:52.0987 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  45/373
+2025-12-11 16:54:52.0988 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  46/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  47/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  48/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  49/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  50/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  51/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  52/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  53/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  54/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  55/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  56/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  57/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  58/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  59/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  60/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  61/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  62/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  63/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  64/373
+2025-12-11 16:54:52.0989 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  65/373
+2025-12-11 16:54:53.0004 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  66/373
+2025-12-11 16:54:53.0006 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  67/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  68/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  69/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  70/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  71/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  72/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  73/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  74/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  75/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  76/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  77/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  78/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  79/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  80/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  81/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  82/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  83/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  84/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  85/373
+2025-12-11 16:54:53.0007 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  86/373
+2025-12-11 16:54:53.0022 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  87/373
+2025-12-11 16:54:53.0022 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  88/373
+2025-12-11 16:54:53.0023 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  89/373
+2025-12-11 16:54:53.0024 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  90/373
+2025-12-11 16:54:53.0025 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  91/373
+2025-12-11 16:54:53.0026 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  92/373
+2025-12-11 16:54:53.0026 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  93/373
+2025-12-11 16:54:53.0027 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  94/373
+2025-12-11 16:54:53.0028 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  95/373
+2025-12-11 16:54:53.0029 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  96/373
+2025-12-11 16:54:53.0030 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  97/373
+2025-12-11 16:54:53.0030 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  98/373
+2025-12-11 16:54:53.0031 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  99/373
+2025-12-11 16:54:53.0032 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  100/373
+2025-12-11 16:54:53.0033 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  101/373
+2025-12-11 16:54:53.0033 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  102/373
+2025-12-11 16:54:53.0034 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  103/373
+2025-12-11 16:54:53.0035 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  104/373
+2025-12-11 16:54:53.0036 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  105/373
+2025-12-11 16:54:53.0037 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  106/373
+2025-12-11 16:54:53.0037 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  107/373
+2025-12-11 16:54:53.0039 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  108/373
+2025-12-11 16:54:53.0039 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  109/373
+2025-12-11 16:54:53.0041 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  110/373
+2025-12-11 16:54:53.0041 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  111/373
+2025-12-11 16:54:53.0042 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  112/373
+2025-12-11 16:54:53.0043 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  113/373
+2025-12-11 16:54:53.0044 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  114/373
+2025-12-11 16:54:53.0045 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  115/373
+2025-12-11 16:54:53.0046 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  116/373
+2025-12-11 16:54:53.0047 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  117/373
+2025-12-11 16:54:53.0049 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  118/373
+2025-12-11 16:54:53.0052 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  119/373
+2025-12-11 16:54:53.0053 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  120/373
+2025-12-11 16:54:53.0054 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  121/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  122/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  123/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  124/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  125/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  126/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  127/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  128/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  129/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  130/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  131/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  132/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  133/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  134/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  135/373
+2025-12-11 16:54:53.0055 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  136/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  137/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  138/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  139/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  140/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  141/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  142/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  143/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  144/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  145/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  146/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  147/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  148/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  149/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  150/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  151/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  152/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  153/373
+2025-12-11 16:54:53.0073 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  154/373
+2025-12-11 16:54:53.0089 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  155/373
+2025-12-11 16:54:53.0090 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  156/373
+2025-12-11 16:54:53.0091 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  157/373
+2025-12-11 16:54:53.0092 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  158/373
+2025-12-11 16:54:53.0093 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  159/373
+2025-12-11 16:54:53.0093 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  160/373
+2025-12-11 16:54:53.0094 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  161/373
+2025-12-11 16:54:53.0095 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  162/373
+2025-12-11 16:54:53.0096 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  163/373
+2025-12-11 16:54:53.0097 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  164/373
+2025-12-11 16:54:53.0097 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  165/373
+2025-12-11 16:54:53.0098 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  166/373
+2025-12-11 16:54:53.0099 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  167/373
+2025-12-11 16:54:53.0100 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  168/373
+2025-12-11 16:54:53.0101 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  169/373
+2025-12-11 16:54:53.0101 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  170/373
+2025-12-11 16:54:53.0102 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  171/373
+2025-12-11 16:54:53.0103 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  172/373
+2025-12-11 16:54:53.0104 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  173/373
+2025-12-11 16:54:53.0105 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  174/373
+2025-12-11 16:54:53.0105 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  175/373
+2025-12-11 16:54:53.0106 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  176/373
+2025-12-11 16:54:53.0107 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  177/373
+2025-12-11 16:54:53.0107 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  178/373
+2025-12-11 16:54:53.0108 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  179/373
+2025-12-11 16:54:53.0109 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  180/373
+2025-12-11 16:54:53.0110 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  181/373
+2025-12-11 16:54:53.0111 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  182/373
+2025-12-11 16:54:53.0111 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  183/373
+2025-12-11 16:54:53.0112 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  184/373
+2025-12-11 16:54:53.0113 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  185/373
+2025-12-11 16:54:53.0114 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  186/373
+2025-12-11 16:54:53.0114 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  187/373
+2025-12-11 16:54:53.0115 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  188/373
+2025-12-11 16:54:53.0116 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  189/373
+2025-12-11 16:54:53.0117 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  190/373
+2025-12-11 16:54:53.0117 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  191/373
+2025-12-11 16:54:53.0118 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  192/373
+2025-12-11 16:54:53.0119 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  193/373
+2025-12-11 16:54:53.0120 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  194/373
+2025-12-11 16:54:53.0121 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  195/373
+2025-12-11 16:54:53.0121 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  196/373
+2025-12-11 16:54:53.0122 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  197/373
+2025-12-11 16:54:53.0123 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  198/373
+2025-12-11 16:54:53.0124 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  199/373
+2025-12-11 16:54:53.0125 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  200/373
+2025-12-11 16:54:53.0125 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  201/373
+2025-12-11 16:54:53.0126 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  202/373
+2025-12-11 16:54:53.0127 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  203/373
+2025-12-11 16:54:53.0128 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  204/373
+2025-12-11 16:54:53.0129 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  205/373
+2025-12-11 16:54:53.0129 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  206/373
+2025-12-11 16:54:53.0130 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  207/373
+2025-12-11 16:54:53.0131 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  208/373
+2025-12-11 16:54:53.0132 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  209/373
+2025-12-11 16:54:53.0133 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  210/373
+2025-12-11 16:54:53.0133 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  211/373
+2025-12-11 16:54:53.0134 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  212/373
+2025-12-11 16:54:53.0135 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  213/373
+2025-12-11 16:54:53.0136 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  214/373
+2025-12-11 16:54:53.0139 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  215/373
+2025-12-11 16:54:53.0140 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  216/373
+2025-12-11 16:54:53.0141 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  217/373
+2025-12-11 16:54:53.0141 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  218/373
+2025-12-11 16:54:53.0142 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  219/373
+2025-12-11 16:54:53.0143 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  220/373
+2025-12-11 16:54:53.0144 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  221/373
+2025-12-11 16:54:53.0145 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  222/373
+2025-12-11 16:54:53.0145 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  223/373
+2025-12-11 16:54:53.0146 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  224/373
+2025-12-11 16:54:53.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  225/373
+2025-12-11 16:54:53.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  226/373
+2025-12-11 16:54:53.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  227/373
+2025-12-11 16:54:53.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  228/373
+2025-12-11 16:54:53.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  229/373
+2025-12-11 16:54:53.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  230/373
+2025-12-11 16:54:53.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  231/373
+2025-12-11 16:54:53.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  232/373
+2025-12-11 16:54:53.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  233/373
+2025-12-11 16:54:53.0147 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  234/373
+2025-12-11 16:54:53.0156 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  235/373
+2025-12-11 16:54:53.0156 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  236/373
+2025-12-11 16:54:53.0157 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  237/373
+2025-12-11 16:54:53.0158 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  238/373
+2025-12-11 16:54:53.0159 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  239/373
+2025-12-11 16:54:53.0159 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  240/373
+2025-12-11 16:54:53.0160 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  241/373
+2025-12-11 16:54:53.0161 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  242/373
+2025-12-11 16:54:53.0162 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  243/373
+2025-12-11 16:54:53.0163 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  244/373
+2025-12-11 16:54:53.0163 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  245/373
+2025-12-11 16:54:53.0164 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  246/373
+2025-12-11 16:54:53.0165 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  247/373
+2025-12-11 16:54:53.0166 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  248/373
+2025-12-11 16:54:53.0167 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  249/373
+2025-12-11 16:54:53.0167 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  250/373
+2025-12-11 16:54:53.0168 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  251/373
+2025-12-11 16:54:53.0169 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  252/373
+2025-12-11 16:54:53.0170 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  253/373
+2025-12-11 16:54:53.0170 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  254/373
+2025-12-11 16:54:53.0171 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  255/373
+2025-12-11 16:54:53.0172 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  256/373
+2025-12-11 16:54:53.0173 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  257/373
+2025-12-11 16:54:53.0173 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  258/373
+2025-12-11 16:54:53.0174 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  259/373
+2025-12-11 16:54:53.0175 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  260/373
+2025-12-11 16:54:53.0175 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  261/373
+2025-12-11 16:54:53.0176 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  262/373
+2025-12-11 16:54:53.0177 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  263/373
+2025-12-11 16:54:53.0178 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  264/373
+2025-12-11 16:54:53.0179 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  265/373
+2025-12-11 16:54:53.0179 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  266/373
+2025-12-11 16:54:53.0180 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  267/373
+2025-12-11 16:54:53.0181 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  268/373
+2025-12-11 16:54:53.0182 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  269/373
+2025-12-11 16:54:53.0183 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  270/373
+2025-12-11 16:54:53.0183 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  271/373
+2025-12-11 16:54:53.0184 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  272/373
+2025-12-11 16:54:53.0185 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  273/373
+2025-12-11 16:54:53.0186 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  274/373
+2025-12-11 16:54:53.0186 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  275/373
+2025-12-11 16:54:53.0187 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  276/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  277/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  278/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  279/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  280/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  281/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  282/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  283/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  284/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  285/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  286/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  287/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  288/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  289/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  290/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  291/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  292/373
+2025-12-11 16:54:53.0189 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  293/373
+2025-12-11 16:54:53.0204 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  294/373
+2025-12-11 16:54:53.0204 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  295/373
+2025-12-11 16:54:53.0206 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  296/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  297/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  298/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  299/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  300/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  301/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  302/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  303/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  304/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  305/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  306/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  307/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  308/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  309/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  310/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  311/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  312/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  313/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  314/373
+2025-12-11 16:54:53.0207 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  315/373
+2025-12-11 16:54:53.0222 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  316/373
+2025-12-11 16:54:53.0222 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  317/373
+2025-12-11 16:54:53.0223 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  318/373
+2025-12-11 16:54:53.0224 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  319/373
+2025-12-11 16:54:53.0225 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  320/373
+2025-12-11 16:54:53.0225 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  321/373
+2025-12-11 16:54:53.0226 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  322/373
+2025-12-11 16:54:53.0227 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  323/373
+2025-12-11 16:54:53.0228 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  324/373
+2025-12-11 16:54:53.0229 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  325/373
+2025-12-11 16:54:53.0229 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  326/373
+2025-12-11 16:54:53.0230 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  327/373
+2025-12-11 16:54:53.0231 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  328/373
+2025-12-11 16:54:53.0232 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  329/373
+2025-12-11 16:54:53.0233 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  330/373
+2025-12-11 16:54:53.0233 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  331/373
+2025-12-11 16:54:53.0234 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  332/373
+2025-12-11 16:54:53.0235 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  333/373
+2025-12-11 16:54:53.0235 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  334/373
+2025-12-11 16:54:53.0237 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  335/373
+2025-12-11 16:54:53.0238 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  336/373
+2025-12-11 16:54:53.0239 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  337/373
+2025-12-11 16:54:53.0239 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  338/373
+2025-12-11 16:54:53.0241 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  339/373
+2025-12-11 16:54:53.0242 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  340/373
+2025-12-11 16:54:53.0243 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  341/373
+2025-12-11 16:54:53.0243 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  342/373
+2025-12-11 16:54:53.0244 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  343/373
+2025-12-11 16:54:53.0245 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  344/373
+2025-12-11 16:54:53.0246 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  345/373
+2025-12-11 16:54:53.0247 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  346/373
+2025-12-11 16:54:53.0247 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  347/373
+2025-12-11 16:54:53.0248 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  348/373
+2025-12-11 16:54:53.0249 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  349/373
+2025-12-11 16:54:53.0250 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  350/373
+2025-12-11 16:54:53.0251 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  351/373
+2025-12-11 16:54:53.0251 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  352/373
+2025-12-11 16:54:53.0252 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  353/373
+2025-12-11 16:54:53.0253 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  354/373
+2025-12-11 16:54:53.0254 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  355/373
+2025-12-11 16:54:53.0255 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  356/373
+2025-12-11 16:54:53.0255 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  357/373
+2025-12-11 16:54:53.0257 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  358/373
+2025-12-11 16:54:53.0258 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  359/373
+2025-12-11 16:54:53.0259 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  360/373
+2025-12-11 16:54:53.0260 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  361/373
+2025-12-11 16:54:53.0261 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  362/373
+2025-12-11 16:54:53.0262 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  363/373
+2025-12-11 16:54:53.0263 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  364/373
+2025-12-11 16:54:53.0264 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  365/373
+2025-12-11 16:54:53.0265 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  366/373
+2025-12-11 16:54:53.0265 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  367/373
+2025-12-11 16:54:53.0266 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  368/373
+2025-12-11 16:54:53.0267 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  369/373
+2025-12-11 16:54:53.0268 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  370/373
+2025-12-11 16:54:53.0269 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  371/373
+2025-12-11 16:54:53.0269 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  372/373
+2025-12-11 16:54:53.0270 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  373/373
+2025-12-11 16:54:53.0297 - INFO - graphrag.index.workflows.create_base_text_units - Workflow completed: create_base_text_units
+2025-12-11 16:54:53.0297 - INFO - graphrag.api.index - Workflow create_base_text_units completed successfully
+2025-12-11 16:54:53.0302 - INFO - graphrag.index.workflows.create_final_documents - Workflow started: create_final_documents
+2025-12-11 16:54:53.0303 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-12-11 16:54:53.0309 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-12-11 16:54:53.0322 - INFO - graphrag.index.workflows.create_final_documents - Workflow completed: create_final_documents
+2025-12-11 16:54:53.0322 - INFO - graphrag.api.index - Workflow create_final_documents completed successfully
+2025-12-11 16:54:53.0339 - INFO - graphrag.index.workflows.extract_graph - Workflow started: extract_graph
+2025-12-11 16:54:53.0339 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-12-11 16:54:53.0339 - ERROR - graphrag.index.run.run_pipeline - error running workflow extract_graph
+Traceback (most recent call last):
+  File "C:\Users\lxy030321\graphrag-engineering-contract-analysis\.venv\Lib\site-packages\graphrag\index\run\run_pipeline.py", line 121, in _run_pipeline
+    result = await workflow_function(config, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\graphrag-engineering-contract-analysis\.venv\Lib\site-packages\graphrag\index\workflows\extract_graph.py", line 39, in run_workflow
+    extraction_strategy = config.extract_graph.resolved_strategy(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\graphrag-engineering-contract-analysis\.venv\Lib\site-packages\graphrag\config\models\extract_graph_config.py", line 49, in resolved_strategy
+    "extraction_prompt": (Path(root_dir) / self.prompt).read_text(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\prompts\\extract_graph.txt'
+2025-12-11 16:54:53.0364 - ERROR - graphrag.api.index - Workflow extract_graph completed with errors
+2025-12-11 16:54:53.0365 - ERROR - graphrag.cli.index - Errors occurred during the pipeline run, see logs for more details.
+2025-12-11 16:56:19.0841 - INFO - graphrag.index.validate_config - Embedding LLM Config Params Validated
+2025-12-11 16:56:19.0841 - INFO - graphrag.cli.index - Starting pipeline run. False
+2025-12-11 16:56:19.0842 - INFO - graphrag.cli.index - Using default configuration: {
+    "root_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1",
+    "models": {
+        "default_chat_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_chat",
+            "model_provider": "openai",
+            "model": "qwen2.5:7b-instruct",
+            "encoding_model": "cl100k_base",
+            "api_base": "http://localhost:11434/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": false,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "exponential_backoff",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        },
+        "default_embedding_model": {
+            "api_key": "==== REDACTED ====",
+            "auth_type": "api_key",
+            "type": "openai_embedding",
+            "model_provider": "openai",
+            "model": "bge-m3",
+            "encoding_model": "cl100k_base",
+            "api_base": "http://localhost:11434/v1",
+            "api_version": null,
+            "deployment_name": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": null,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "exponential_backoff",
+            "max_retries": 10,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 25,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+        }
+    },
+    "input": {
+        "storage": {
+            "type": "file",
+            "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\input",
+            "storage_account_blob_url": null,
+            "cosmosdb_account_url": null
+        },
+        "file_type": "text",
+        "encoding": "utf-8",
+        "file_pattern": ".*\\.txt$",
+        "file_filter": null,
+        "text_column": "text",
+        "title_column": null,
+        "metadata": null
+    },
+    "chunks": {
+        "size": 300,
+        "overlap": 100,
+        "group_by_columns": [
+            "id"
+        ],
+        "strategy": "tokens",
+        "encoding_model": "cl100k_base",
+        "prepend_metadata": false,
+        "chunk_size_includes_metadata": false
+    },
+    "output": {
+        "type": "file",
+        "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "outputs": null,
+    "update_index_output": {
+        "type": "file",
+        "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\update_output",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "cache": {
+        "type": "file",
+        "base_dir": "cache",
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+    },
+    "reporting": {
+        "type": "file",
+        "base_dir": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\logs",
+        "storage_account_blob_url": null
+    },
+    "vector_store": {
+        "default_vector_store": {
+            "type": "lancedb",
+            "db_uri": "C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\output\\lancedb",
+            "url": null,
+            "audience": null,
+            "container_name": "==== REDACTED ====",
+            "database_name": null,
+            "overwrite": true,
+            "embeddings_schema": {}
+        }
+    },
+    "workflows": null,
+    "embed_text": {
+        "model_id": "default_embedding_model",
+        "vector_store_id": "default_vector_store",
+        "batch_size": 16,
+        "batch_max_tokens": 8191,
+        "names": [
+            "entity.description",
+            "community.full_content",
+            "text_unit.text"
+        ],
+        "strategy": null
+    },
+    "extract_graph": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_graph.txt",
+        "entity_types": [
+            "organization",
+            "person",
+            "geo",
+            "event"
+        ],
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "summarize_descriptions": {
+        "model_id": "default_chat_model",
+        "prompt": "prompts/summarize_descriptions.txt",
+        "max_length": 500,
+        "max_input_tokens": 4000,
+        "strategy": null
+    },
+    "extract_graph_nlp": {
+        "normalize_edge_weights": true,
+        "text_analyzer": {
+            "extractor_type": "regex_english",
+            "model_name": "en_core_web_md",
+            "max_word_length": 15,
+            "word_delimiter": " ",
+            "include_named_entities": true,
+            "exclude_nouns": [
+                "stuff",
+                "thing",
+                "things",
+                "bunch",
+                "bit",
+                "bits",
+                "people",
+                "person",
+                "okay",
+                "hey",
+                "hi",
+                "hello",
+                "laughter",
+                "oh"
+            ],
+            "exclude_entity_tags": [
+                "DATE"
+            ],
+            "exclude_pos_tags": [
+                "DET",
+                "PRON",
+                "INTJ",
+                "X"
+            ],
+            "noun_phrase_tags": [
+                "PROPN",
+                "NOUNS"
+            ],
+            "noun_phrase_grammars": {
+                "PROPN,PROPN": "PROPN",
+                "NOUN,NOUN": "NOUNS",
+                "NOUNS,NOUN": "NOUNS",
+                "ADJ,ADJ": "ADJ",
+                "ADJ,NOUN": "NOUNS"
+            }
+        },
+        "concurrent_requests": 25,
+        "async_mode": "threaded"
+    },
+    "prune_graph": {
+        "min_node_freq": 2,
+        "max_node_freq_std": null,
+        "min_node_degree": 1,
+        "max_node_degree_std": null,
+        "min_edge_weight_pct": 40.0,
+        "remove_ego_nodes": true,
+        "lcc_only": false
+    },
+    "cluster_graph": {
+        "max_cluster_size": 10,
+        "use_lcc": true,
+        "seed": 3735928559
+    },
+    "extract_claims": {
+        "enabled": false,
+        "model_id": "default_chat_model",
+        "prompt": "prompts/extract_claims.txt",
+        "description": "Any claims or facts that could be relevant to information discovery.",
+        "max_gleanings": 1,
+        "strategy": null
+    },
+    "community_reports": {
+        "model_id": "default_chat_model",
+        "graph_prompt": "prompts/community_report_graph.txt",
+        "text_prompt": "prompts/community_report_text.txt",
+        "max_length": 2000,
+        "max_input_length": 8000,
+        "strategy": null
+    },
+    "embed_graph": {
+        "enabled": false,
+        "dimensions": 1536,
+        "num_walks": 10,
+        "walk_length": 40,
+        "window_size": 2,
+        "iterations": 3,
+        "random_seed": 597832,
+        "use_lcc": true
+    },
+    "umap": {
+        "enabled": false
+    },
+    "snapshots": {
+        "embeddings": false,
+        "graphml": false,
+        "raw_graph": false
+    },
+    "local_search": {
+        "prompt": "prompts/local_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "text_unit_prop": 0.5,
+        "community_prop": 0.15,
+        "conversation_history_max_turns": 5,
+        "top_k_entities": 10,
+        "top_k_relationships": 10,
+        "max_context_tokens": 12000
+    },
+    "global_search": {
+        "map_prompt": "prompts/global_search_map_system_prompt.txt",
+        "reduce_prompt": "prompts/global_search_reduce_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "knowledge_prompt": "prompts/global_search_knowledge_system_prompt.txt",
+        "max_context_tokens": 12000,
+        "data_max_tokens": 12000,
+        "map_max_length": 1000,
+        "reduce_max_length": 2000,
+        "dynamic_search_threshold": 1,
+        "dynamic_search_keep_parent": false,
+        "dynamic_search_num_repeats": 1,
+        "dynamic_search_use_summary": false,
+        "dynamic_search_max_level": 2
+    },
+    "drift_search": {
+        "prompt": "prompts/drift_search_system_prompt.txt",
+        "reduce_prompt": "prompts/drift_search_reduce_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "data_max_tokens": 12000,
+        "reduce_max_tokens": null,
+        "reduce_temperature": 0,
+        "reduce_max_completion_tokens": null,
+        "concurrency": 32,
+        "drift_k_followups": 20,
+        "primer_folds": 5,
+        "primer_llm_max_tokens": 12000,
+        "n_depth": 3,
+        "local_search_text_unit_prop": 0.9,
+        "local_search_community_prop": 0.1,
+        "local_search_top_k_mapped_entities": 10,
+        "local_search_top_k_relationships": 10,
+        "local_search_max_data_tokens": 12000,
+        "local_search_temperature": 0,
+        "local_search_top_p": 1,
+        "local_search_n": 1,
+        "local_search_llm_max_gen_tokens": null,
+        "local_search_llm_max_gen_completion_tokens": null
+    },
+    "basic_search": {
+        "prompt": "prompts/basic_search_system_prompt.txt",
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "k": 10,
+        "max_context_tokens": 12000
+    }
+}
+2025-12-11 16:56:19.0848 - INFO - graphrag.api.index - Initializing indexing pipeline...
+2025-12-11 16:56:19.0848 - INFO - graphrag.index.workflows.factory - Creating pipeline with workflows: ['load_input_documents', 'create_base_text_units', 'create_final_documents', 'extract_graph', 'finalize_graph', 'extract_covariates', 'create_communities', 'create_final_text_units', 'create_community_reports', 'generate_text_embeddings']
+2025-12-11 16:56:19.0848 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\input
+2025-12-11 16:56:19.0849 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\output
+2025-12-11 16:56:19.0849 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1
+2025-12-11 16:56:19.0849 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\cache
+2025-12-11 16:56:19.0852 - INFO - graphrag.index.run.run_pipeline - Running standard indexing.
+2025-12-11 16:56:19.0852 - INFO - graphrag.storage.file_pipeline_storage - Creating file storage at 
+2025-12-11 16:56:19.0857 - INFO - graphrag.index.run.run_pipeline - Executing pipeline...
+2025-12-11 16:56:19.0857 - INFO - graphrag.index.input.factory - loading input from root_dir=C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\input
+2025-12-11 16:56:19.0857 - INFO - graphrag.index.input.factory - Loading Input InputFileType.text
+2025-12-11 16:56:19.0857 - INFO - graphrag.storage.file_pipeline_storage - search C:\Users\lxy030321\graphrag-engineering-contract-analysis\ragtest\project_1\input for files matching .*\.txt$
+2025-12-11 16:56:20.0393 - INFO - graphrag.index.input.util - Found 391 InputFileType.text files, loading 391
+2025-12-11 16:56:20.0410 - INFO - graphrag.index.input.util - Total number of unfiltered InputFileType.text rows: 391
+2025-12-11 16:56:20.0410 - INFO - graphrag.index.workflows.load_input_documents - Final # of rows loaded: 391
+2025-12-11 16:56:20.0427 - INFO - graphrag.api.index - Workflow load_input_documents completed successfully
+2025-12-11 16:56:20.0427 - INFO - graphrag.index.workflows.create_base_text_units - Workflow started: create_base_text_units
+2025-12-11 16:56:20.0427 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-12-11 16:56:20.0427 - INFO - graphrag.index.workflows.create_base_text_units - Starting chunking process for 391 documents
+2025-12-11 16:56:20.0443 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  1/391
+2025-12-11 16:56:20.0443 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  2/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  3/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  4/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  5/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  6/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  7/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  8/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  9/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  10/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  11/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  12/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  13/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  14/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  15/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  16/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  17/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  18/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  19/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  20/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  21/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  22/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  23/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  24/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  25/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  26/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  27/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  28/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  29/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  30/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  31/391
+2025-12-11 16:56:20.0444 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  32/391
+2025-12-11 16:56:20.0459 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  33/391
+2025-12-11 16:56:20.0459 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  34/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  35/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  36/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  37/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  38/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  39/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  40/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  41/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  42/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  43/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  44/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  45/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  46/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  47/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  48/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  49/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  50/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  51/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  52/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  53/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  54/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  55/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  56/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  57/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  58/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  59/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  60/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  61/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  62/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  63/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  64/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  65/391
+2025-12-11 16:56:20.0460 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  66/391
+2025-12-11 16:56:20.0476 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  67/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  68/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  69/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  70/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  71/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  72/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  73/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  74/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  75/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  76/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  77/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  78/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  79/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  80/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  81/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  82/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  83/391
+2025-12-11 16:56:20.0477 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  84/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  85/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  86/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  87/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  88/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  89/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  90/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  91/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  92/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  93/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  94/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  95/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  96/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  97/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  98/391
+2025-12-11 16:56:20.0485 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  99/391
+2025-12-11 16:56:20.0492 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  100/391
+2025-12-11 16:56:20.0493 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  101/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  102/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  103/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  104/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  105/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  106/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  107/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  108/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  109/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  110/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  111/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  112/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  113/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  114/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  115/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  116/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  117/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  118/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  119/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  120/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  121/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  122/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  123/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  124/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  125/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  126/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  127/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  128/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  129/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  130/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  131/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  132/391
+2025-12-11 16:56:20.0494 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  133/391
+2025-12-11 16:56:20.0509 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  134/391
+2025-12-11 16:56:20.0509 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  135/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  136/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  137/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  138/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  139/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  140/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  141/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  142/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  143/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  144/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  145/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  146/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  147/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  148/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  149/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  150/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  151/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  152/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  153/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  154/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  155/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  156/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  157/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  158/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  159/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  160/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  161/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  162/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  163/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  164/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  165/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  166/391
+2025-12-11 16:56:20.0510 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  167/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  168/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  169/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  170/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  171/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  172/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  173/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  174/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  175/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  176/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  177/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  178/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  179/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  180/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  181/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  182/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  183/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  184/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  185/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  186/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  187/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  188/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  189/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  190/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  191/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  192/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  193/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  194/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  195/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  196/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  197/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  198/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  199/391
+2025-12-11 16:56:20.0526 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  200/391
+2025-12-11 16:56:20.0542 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  201/391
+2025-12-11 16:56:20.0542 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  202/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  203/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  204/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  205/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  206/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  207/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  208/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  209/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  210/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  211/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  212/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  213/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  214/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  215/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  216/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  217/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  218/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  219/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  220/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  221/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  222/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  223/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  224/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  225/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  226/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  227/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  228/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  229/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  230/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  231/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  232/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  233/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  234/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  235/391
+2025-12-11 16:56:20.0543 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  236/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  237/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  238/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  239/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  240/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  241/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  242/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  243/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  244/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  245/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  246/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  247/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  248/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  249/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  250/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  251/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  252/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  253/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  254/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  255/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  256/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  257/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  258/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  259/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  260/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  261/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  262/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  263/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  264/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  265/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  266/391
+2025-12-11 16:56:20.0560 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  267/391
+2025-12-11 16:56:20.0576 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  268/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  269/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  270/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  271/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  272/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  273/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  274/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  275/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  276/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  277/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  278/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  279/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  280/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  281/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  282/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  283/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  284/391
+2025-12-11 16:56:20.0577 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  285/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  286/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  287/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  288/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  289/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  290/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  291/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  292/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  293/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  294/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  295/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  296/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  297/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  298/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  299/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  300/391
+2025-12-11 16:56:20.0585 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  301/391
+2025-12-11 16:56:20.0593 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  302/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  303/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  304/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  305/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  306/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  307/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  308/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  309/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  310/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  311/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  312/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  313/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  314/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  315/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  316/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  317/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  318/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  319/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  320/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  321/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  322/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  323/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  324/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  325/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  326/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  327/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  328/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  329/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  330/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  331/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  332/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  333/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  334/391
+2025-12-11 16:56:20.0594 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  335/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  336/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  337/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  338/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  339/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  340/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  341/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  342/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  343/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  344/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  345/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  346/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  347/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  348/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  349/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  350/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  351/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  352/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  353/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  354/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  355/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  356/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  357/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  358/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  359/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  360/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  361/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  362/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  363/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  364/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  365/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  366/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  367/391
+2025-12-11 16:56:20.0610 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  368/391
+2025-12-11 16:56:20.0626 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  369/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  370/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  371/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  372/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  373/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  374/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  375/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  376/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  377/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  378/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  379/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  380/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  381/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  382/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  383/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  384/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  385/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  386/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  387/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  388/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  389/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  390/391
+2025-12-11 16:56:20.0627 - INFO - graphrag.index.workflows.create_base_text_units - chunker progress:  391/391
+2025-12-11 16:56:20.0644 - INFO - graphrag.index.workflows.create_base_text_units - Workflow completed: create_base_text_units
+2025-12-11 16:56:20.0644 - INFO - graphrag.api.index - Workflow create_base_text_units completed successfully
+2025-12-11 16:56:20.0664 - INFO - graphrag.index.workflows.create_final_documents - Workflow started: create_final_documents
+2025-12-11 16:56:20.0665 - INFO - graphrag.utils.storage - reading table from storage: documents.parquet
+2025-12-11 16:56:20.0669 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-12-11 16:56:20.0694 - INFO - graphrag.index.workflows.create_final_documents - Workflow completed: create_final_documents
+2025-12-11 16:56:20.0694 - INFO - graphrag.api.index - Workflow create_final_documents completed successfully
+2025-12-11 16:56:20.0694 - INFO - graphrag.index.workflows.extract_graph - Workflow started: extract_graph
+2025-12-11 16:56:20.0694 - INFO - graphrag.utils.storage - reading table from storage: text_units.parquet
+2025-12-11 16:56:20.0704 - ERROR - graphrag.index.run.run_pipeline - error running workflow extract_graph
+Traceback (most recent call last):
+  File "C:\Users\lxy030321\graphrag-engineering-contract-analysis\.venv\Lib\site-packages\graphrag\index\run\run_pipeline.py", line 121, in _run_pipeline
+    result = await workflow_function(config, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\graphrag-engineering-contract-analysis\.venv\Lib\site-packages\graphrag\index\workflows\extract_graph.py", line 39, in run_workflow
+    extraction_strategy = config.extract_graph.resolved_strategy(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\graphrag-engineering-contract-analysis\.venv\Lib\site-packages\graphrag\config\models\extract_graph_config.py", line 49, in resolved_strategy
+    "extraction_prompt": (Path(root_dir) / self.prompt).read_text(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lxy030321\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\lxy030321\\graphrag-engineering-contract-analysis\\ragtest\\project_1\\prompts\\extract_graph.txt'
+2025-12-11 16:56:20.0717 - ERROR - graphrag.api.index - Workflow extract_graph completed with errors
+2025-12-11 16:56:20.0719 - ERROR - graphrag.cli.index - Errors occurred during the pipeline run, see logs for more details.

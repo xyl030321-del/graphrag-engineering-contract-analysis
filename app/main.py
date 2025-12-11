@@ -1,49 +1,109 @@
-import sys
-
-from pathlib import Path
-from typing import List
-import subprocess
 import os
-from fastapi import FastAPI, Request, UploadFile, File, Form
-from fastapi.templating import Jinja2Templates
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import RedirectResponse
-
-from app.pdf_utils import chunk_pdf_sentences
+import sys
 import time
+from pathlib import Path
+from typing import List, Tuple
+
+from fastapi import (
+    FastAPI,
+    Request,
+    UploadFile,
+    File,
+    Form,
+    Depends,
+)
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
+from sqlalchemy.orm import Session
 
 from datetime import datetime
 
+from app.pdf_utils import chunk_pdf_sentences
+from app.db import SessionLocal, Base, engine
+from app.db_models import Project, QAHistory
+
 from opencc import OpenCC
-cc = OpenCC("s2twp")  # 簡體 → 正體（臺灣慣用字）
 
+cc = OpenCC("s2twp")
 
+# ---------------- 路徑與基本設定 ----------------
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+
+templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 app = FastAPI()
 
-templates = Jinja2Templates(directory="templates")
-app.mount("/static", StaticFiles(directory="static"), name="static")
+# static -> static/css/style.css
+STATIC_DIR = BASE_DIR / "static"
+STATIC_DIR.mkdir(exist_ok=True)
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
-RAGTEST_DIR = Path("ragtest")
-GRAPH_RAG_INPUT_DIR = RAGTEST_DIR / "input"
-GRAPH_RAG_INPUT_DIR.mkdir(parents=True, exist_ok=True)
+# DB 初始化
+Base.metadata.create_all(bind=engine)
 
-def get_knowledge_files():
-    """列出原始輸入資料夾中的文件（PDF / TXT / DOCX）。"""
-    files = []
-    if not PROJECT_INPUT_DIR.exists():
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+# GraphRAG 共用資料夾
+RAGTEST_BASE_DIR = BASE_DIR / "ragtest"
+RAGTEST_BASE_DIR.mkdir(parents=True, exist_ok=True)
+
+# 如果你的 settings.yaml 放在別的地方，這裡改一下路徑
+SETTINGS_PATH = BASE_DIR / "settings.yaml"
+
+# 原始工程案檔案根目錄
+PROJECTS_BASE_DIR = BASE_DIR / "projects"
+PROJECTS_BASE_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def get_project_paths(project_id: int) -> Tuple[Path, Path, Path]:
+    """
+    回傳:
+    - proj_input_dir: projects/{id}/input
+    - rag_root_dir:   ragtest/project_{id}
+    - rag_input_dir:  ragtest/project_{id}/input
+    """
+    proj_root = PROJECTS_BASE_DIR / str(project_id)
+    proj_input_dir = proj_root / "input"
+    proj_input_dir.mkdir(parents=True, exist_ok=True)
+
+    rag_root_dir = RAGTEST_BASE_DIR / f"project_{project_id}"
+    rag_root_dir.mkdir(parents=True, exist_ok=True)
+
+    rag_input_dir = rag_root_dir / "input"
+    rag_input_dir.mkdir(parents=True, exist_ok=True)
+
+    return proj_input_dir, rag_root_dir, rag_input_dir
+
+
+def get_knowledge_files(project_id: int) -> List[dict]:
+    """
+    列出 projects/{id}/input 下面的 PDF / TXT 檔案
+    """
+    proj_input_dir, _, _ = get_project_paths(project_id)
+    files: List[dict] = []
+    if not proj_input_dir.exists():
         return files
 
-    for p in PROJECT_INPUT_DIR.rglob("*"):
+    for p in proj_input_dir.rglob("*"):
         if not p.is_file():
             continue
-        if p.suffix.lower() not in {".pdf", ".txt", ".docx"}:
+        if p.suffix.lower() not in {".pdf", ".txt"}:
             continue
 
         stat = p.stat()
         files.append(
             {
                 "name": p.name,
-                "rel_path": str(p.relative_to(PROJECT_INPUT_DIR)),
+                "rel_path": str(p.relative_to(proj_input_dir)),
                 "size_kb": round(stat.st_size / 1024, 1),
                 "mtime": datetime.fromtimestamp(stat.st_mtime),
             }
@@ -53,75 +113,126 @@ def get_knowledge_files():
     return files
 
 
-# 🔥 簡單的記憶體聊天紀錄（伺服器關掉就會消失）
-qa_history: List[dict] = []
+# ---------------- 頁面路由：工程案列表 ----------------
 
-# 根目錄 → 自動導到 /graphrag（方便你只打 127.0.0.1:8000）
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)
 async def root():
-    return RedirectResponse(url="/graphrag")
+    return RedirectResponse(url="/projects")
 
 
-# 檔案路徑設定
-UPLOAD_DIR = Path("projects/default/input")
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-
-RAGTEST_DIR = Path("ragtest")
-GRAPH_RAG_INPUT_DIR = RAGTEST_DIR / "input"
-GRAPH_RAG_INPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-PROJECT_INPUT_DIR = Path("projects") / "default" / "input"
-PROJECT_INPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-
-@app.get("/graphrag")
-async def graphrag_home(request: Request):
-    knowledge_files = get_knowledge_files()
-    has_knowledge = len(knowledge_files) > 0
-
+@app.get("/projects", response_class=HTMLResponse)
+async def list_projects(request: Request, db: Session = Depends(get_db)):
+    projects = db.query(Project).order_by(Project.id).all()
     return templates.TemplateResponse(
-        "graphrag.html",
-        {"request": request, "title": "GraphRAG Web",
-          "knowledge_files": get_knowledge_files(),
-          "has_knowledge": has_knowledge,
-          "history": qa_history,  # 如果你想一進頁面就帶聊天紀錄，也可以順便加
+        "projects.html",
+        {
+            "request": request,
+            "projects": projects,
         },
     )
 
 
-@app.post("/graphrag/upload")
-async def graphrag_upload(request: Request, upload: UploadFile = File(...)):
-    """上傳新文件，切分內容並重新建立 / 更新整體知識圖譜。"""
+@app.post("/projects/create", response_class=HTMLResponse)
+async def create_project(
+    request: Request,
+    name: str = Form(...),
+    description: str | None = Form(None),
+    db: Session = Depends(get_db),
+):
+    project = Project(name=name, description=description)
+    db.add(project)
+    db.commit()
+    db.refresh(project)
+
+    # 建立對應資料夾
+    get_project_paths(project.id)
+
+    return HTMLResponse(
+        f"<script>alert('已建立工程案 {project.name}');"
+        f"window.location.href='/projects';</script>"
+    )
+
+
+# ---------------- GraphRAG：工程案首頁 ----------------
+
+@app.get("/projects/{project_id}/graphrag", response_class=HTMLResponse)
+async def graphrag_project_home(
+    project_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    project = db.query(Project).filter(Project.id == project_id).first()
+    if not project:
+        return HTMLResponse("工程案不存在", status_code=404)
+
+    knowledge_files = get_knowledge_files(project_id)
+    history = (
+        db.query(QAHistory)
+        .filter(QAHistory.project_id == project_id)
+        .order_by(QAHistory.created_at.desc())
+        .limit(10)
+        .all()
+    )
+
+    return templates.TemplateResponse(
+        "graphrag.html",
+        {
+            "request": request,
+            "title": f"{project.name}｜合約知識圖譜平台",
+            "project_id": project_id,
+            "project_name": project.name,
+            "knowledge_files": knowledge_files,
+            "has_knowledge": len(knowledge_files) > 0,
+            "history": history,
+            "question": "",
+            "mode": "local",
+        },
+    )
+
+
+# ---------------- GraphRAG：上傳 & 建圖 ----------------
+
+@app.post("/projects/{project_id}/graphrag/upload", response_class=HTMLResponse)
+async def graphrag_project_upload(
+    project_id: int,
+    request: Request,
+    upload: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
+    project = db.query(Project).filter(Project.id == project_id).first()
+    if not project:
+        return HTMLResponse("工程案不存在", status_code=404)
+
+    proj_input_dir, rag_root_dir, rag_input_dir = get_project_paths(project_id)
+
     filename = upload.filename
     content = await upload.read()
 
-    # 1. 儲存原始檔到 projects/default/input
-    dest = PROJECT_INPUT_DIR / filename
+    # 1. 存到 projects/{id}/input
+    dest = proj_input_dir / filename
     dest.parent.mkdir(parents=True, exist_ok=True)
     with dest.open("wb") as f:
         f.write(content)
 
-    # 2. 依副檔名做 chunk，丟到 ragtest/input
+    # 2. 放到 rag_input_dir
     suffix = dest.suffix.lower()
     if suffix == ".pdf":
-        # 你自己的 PDF → sentence chunk 函式
-        chunk_pdf_sentences(dest, GRAPH_RAG_INPUT_DIR)
+        chunk_pdf_sentences(dest, rag_input_dir)
     elif suffix == ".txt":
-        # 簡單處理：直接複製一份 txt 當作一個 text_unit
-        txt_dest = GRAPH_RAG_INPUT_DIR / dest.name
-        with dest.open("r", encoding="utf-8", errors="ignore") as src, \
-                txt_dest.open("w", encoding="utf-8") as tgt:
+        txt_dest = rag_input_dir / dest.name
+        with dest.open("r", encoding="utf-8", errors="ignore") as src, txt_dest.open(
+            "w", encoding="utf-8"
+        ) as tgt:
             tgt.write(src.read())
-    # 其他格式（docx 等）可以視需求再補
 
-    # 3. 跑 graphrag index：重建 / 更新知識圖譜
+    # 3. 跑 graphrag index
     cmd = [
         sys.executable,
         "-m",
         "graphrag",
         "index",
         "--config",
-        "settings.yaml",
+        str(SETTINGS_PATH),
         "--root",
         ".",
     ]
@@ -133,7 +244,7 @@ async def graphrag_upload(request: Request, upload: UploadFile = File(...)):
     try:
         result = subprocess.run(
             cmd,
-            cwd=str(RAGTEST_DIR),
+            cwd=str(rag_root_dir),
             env=env,
             text=True,
             encoding="utf-8",
@@ -144,134 +255,113 @@ async def graphrag_upload(request: Request, upload: UploadFile = File(...)):
         elapsed = time.perf_counter() - start
 
         if result.returncode == 0:
-            msg = f"✅ 已上傳並更新知識圖譜：{filename}（約 {elapsed:.1f} 秒）"
+            msg = f"✅ 已上傳並更新工程案「{project.name}」的知識圖譜：{filename}（約 {elapsed:.1f} 秒）"
         else:
             msg = (
                 f"⚠️ 已上傳檔案 {filename}，但更新知識圖譜時發生錯誤：\n"
                 + (result.stderr or result.stdout or "")
             )
-
     except subprocess.TimeoutExpired:
         msg = f"⏰ 已上傳檔案 {filename}，但更新知識圖譜超過 600 秒仍未完成。"
 
-    # 4. 更新左側文件清單
-    knowledge_files = get_knowledge_files()
-    has_knowledge = len(knowledge_files) > 0
+    knowledge_files = get_knowledge_files(project_id)
+    history = (
+        db.query(QAHistory)
+        .filter(QAHistory.project_id == project_id)
+        .order_by(QAHistory.created_at.desc())
+        .limit(10)
+        .all()
+    )
 
     return templates.TemplateResponse(
         "graphrag.html",
         {
             "request": request,
-            "title": "合約知識圖譜平台",
+            "title": f"{project.name}｜合約知識圖譜平台",
+            "project_id": project_id,
+            "project_name": project.name,
             "message": msg,
             "knowledge_files": knowledge_files,
-            "has_knowledge": has_knowledge,
-            "history": qa_history,
+            "has_knowledge": len(knowledge_files) > 0,
+            "history": history,
+            "question": "",
+            "mode": "local",
         },
     )
 
 
-@app.post("/graphrag/build")
-async def graphrag_build(request: Request):
-    """
-    相當於在 ragtest 資料夾中執行：
-    python -m graphrag index --root .
-    """
-    cmd = [
-        sys.executable,
-        "-m",
-        "graphrag",
-        "index",
-        "--config",
-        "settings.yaml",
-        "--root",
-        ".",
-    ]
+# ---------------- GraphRAG：問答 ----------------
 
-
-    try:
-        result = subprocess.run(
-            cmd,
-            cwd=str(RAGTEST_DIR),
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        build_message = "知識圖譜建立完成 ✅"
-    except subprocess.CalledProcessError as e:
-        build_message = "知識圖譜建立失敗 ❌：\n" + (e.stderr or e.stdout or "")[:400]
-
-    return templates.TemplateResponse(
-        "graphrag.html",
-        {
-            "request": request,
-            "title": "GraphRAG Web",
-            "build_message": build_message,
-            "knowledge_files": get_knowledge_files(),
-            "history": qa_history,
-        },
-    )
-
-
-@app.post("/graphrag/ask")
-async def graphrag_ask(
+@app.post("/projects/{project_id}/graphrag/ask", response_class=HTMLResponse)
+async def graphrag_project_ask(
+    project_id: int,
     request: Request,
     question: str = Form(...),
     mode: str = Form("local"),
+    db: Session = Depends(get_db),
 ):
-    # 1. 基本檢查
+    project = db.query(Project).filter(Project.id == project_id).first()
+    if not project:
+        return HTMLResponse("工程案不存在", status_code=404)
+
+    _, rag_root_dir, _ = get_project_paths(project_id)
+
     question = question.strip()
     if not question:
-        knowledge_files = get_knowledge_files()
-        has_knowledge = len(knowledge_files) > 0
-
+        knowledge_files = get_knowledge_files(project_id)
+        history = (
+            db.query(QAHistory)
+            .filter(QAHistory.project_id == project_id)
+            .order_by(QAHistory.created_at.desc())
+            .limit(10)
+            .all()
+        )
         return templates.TemplateResponse(
             "graphrag.html",
             {
                 "request": request,
-                "title": "合約知識圖譜平台",
+                "title": f"{project.name}｜合約知識圖譜平台",
+                "project_id": project_id,
+                "project_name": project.name,
                 "answer": "⚠️ 問題不可為空。",
-                "history": qa_history,
-                "knowledge_files": get_knowledge_files(),
-                "has_knowledge": has_knowledge,
+                "knowledge_files": knowledge_files,
+                "has_knowledge": len(knowledge_files) > 0,
+                "history": history,
+                "question": "",
+                "mode": mode,
             },
         )
 
-    # 2. 查詢模式（先支援 local / global）
     if mode not in ("local", "global"):
         mode = "local"
 
-    # 3. 給 GraphRAG 的實際 query：附上繁體說明
     full_query = (
-    question
-    + "。請務必使用**台灣工程合約常用正式用語**作答，避免使用中國大陸或其他地區的詞彙。"
-    + "回覆內容需完全使用繁體中文，並遵循以下規範："
-    + "\n1. 用語範例（請務必採用）：業主、承包商、分包商、工期展延、契約文件、驗收、缺失改善、違約金、停工、開工前會議、施工日誌。"
-    + "\n2. 請避免使用（不得出現）：甲方、乙方、顺延、施工单位、劳务工人、法律法规、条例、合同、整改。"
-    + "\n3. 若需引用條文，請使用「第X條第Y項」之台灣慣用格式。"
-    + "\n4. 回答內容請保持專業法律助理語氣，並提供明確可操作之建議。"
-    + "\n5. 所有術語必須符合台灣公共工程與民法、政府採購法、職安法等相關法律語境。"
-    + "\n6. 若內容中不慎出現中國大陸用語，請自動轉換為台灣工程常用詞彙。"
+        question
+        + "。請務必使用**台灣工程合約常用正式用語**作答，避免使用中國大陸或其他地區的詞彙。"
+        + "回覆內容需完全使用繁體中文，並遵循以下規範："
+        + "\n1. 用語範例（請務必採用）：業主、承包商、分包商、工期展延、契約文件、驗收、缺失改善、違約金、停工、開工前會議、施工日誌。"
+        + "\n2. 請避免使用（不得出現）：甲方、乙方、顺延、施工单位、劳务工人、法律法规、条例、合同、整改。"
+        + "\n3. 若需引用條文，請使用「第X條第Y項」之台灣慣用格式。"
+        + "\n4. 回答內容請保持專業法律助理語氣，並提供明確可操作之建議。"
+        + "\n5. 所有術語必須符合台灣公共工程與民法、政府採購法、職安法等相關法律語境。"
+        + "\n6. 若內容中不慎出現中國大陸用語，請自動轉換為台灣工程常用詞彙。"
     )
 
-
-
     cmd = [
-        sys.executable,        # 用目前這個 venv 的 python
+        sys.executable,
         "-m",
         "graphrag",
         "query",
         "--config",
-        "settings.yaml",
+        str(SETTINGS_PATH),
         "--root",
         ".",
         "--method",
-        mode,                  # "local" 或 "global"
+        mode,
         "--query",
         full_query,
     ]
 
-    # 4. 子行程環境：強制 Python 用 UTF-8 輸出
     env = os.environ.copy()
     env["PYTHONIOENCODING"] = "utf-8"
 
@@ -281,11 +371,11 @@ async def graphrag_ask(
     try:
         result = subprocess.run(
             cmd,
-            cwd=str(RAGTEST_DIR),   # 在 ragtest 目錄裡執行
+            cwd=str(rag_root_dir),
             env=env,
             text=True,
-            encoding="utf-8",       # ✅ 父程序也用 UTF-8 讀取輸出
-            errors="replace",       # ✅ 避免遇到怪字就整個爆掉
+            encoding="utf-8",
+            errors="replace",
             capture_output=True,
             timeout=360,
         )
@@ -300,53 +390,54 @@ async def graphrag_ask(
         print(">>> [ASK STDOUT]", stdout_preview)
         print(">>> [ASK STDERR]", stderr_preview)
 
-        # 5. 只要有 stdout，就視為主要回答；stderr 當作附加日誌
         if stdout_text.strip():
             raw_answer = stdout_text
             raw_logs = stderr_text.strip()
         else:
-            # 完全沒有 stdout，才當成錯誤，把 stderr 全部秀出來
             error_text = stderr_text or "（沒有輸出內容）"
             raw_answer = "❌ 查詢失敗（GraphRAG 未回傳答案）"
             raw_logs = error_text
-
     except subprocess.TimeoutExpired:
         elapsed = time.perf_counter() - start
         raw_answer = "⏰ 查詢超過 360 秒仍未完成，已中止。請檢查模型或網路狀況。"
         raw_logs = ""
 
-    # 6. 統一簡轉繁（臺灣用字）
     main_answer = cc.convert(raw_answer)
     log_text = cc.convert(raw_logs) if raw_logs else ""
 
-    # 7. 紀錄聊天歷史（最多 10 筆）
-    qa_history.append(
-        {
-            "question": question,   # 使用者原始問題
-            "mode": mode,
-            "answer": main_answer,
-            "logs": log_text,
-            "elapsed": elapsed,
-        }
+    qa_row = QAHistory(
+        project_id=project_id,
+        question=question,
+        answer=main_answer,
+        mode=mode,
+        elapsed=int(elapsed) if elapsed is not None else None,
+        logs=log_text,
     )
-    if len(qa_history) > 10:
-        qa_history.pop(0)
+    db.add(qa_row)
+    db.commit()
 
-    knowledge_files = get_knowledge_files()
-    has_knowledge = len(knowledge_files) > 0
+    history = (
+        db.query(QAHistory)
+        .filter(QAHistory.project_id == project_id)
+        .order_by(QAHistory.created_at.desc())
+        .limit(10)
+        .all()
+    )
+    knowledge_files = get_knowledge_files(project_id)
 
-    # 8. 回傳模板
     return templates.TemplateResponse(
         "graphrag.html",
         {
             "request": request,
-            "title": "合約知識圖譜平台",
+            "title": f"{project.name}｜合約知識圖譜平台",
+            "project_id": project_id,
+            "project_name": project.name,
             "answer": main_answer,
             "question": question,
             "mode": mode,
             "elapsed": elapsed,
-            "history": qa_history,
-            "knowledge_files": get_knowledge_files(),
-            "has_knowledge": has_knowledge,
+            "history": history,
+            "knowledge_files": knowledge_files,
+            "has_knowledge": len(knowledge_files) > 0,
         },
     )
